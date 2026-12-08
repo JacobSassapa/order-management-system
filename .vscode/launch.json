@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-BackendPsgApplication<backend_psg>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.psg.backend.BackendPsgApplication",
+            "projectName": "backend_psg",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
