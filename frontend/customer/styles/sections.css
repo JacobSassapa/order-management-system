@@ -19,21 +19,38 @@
 
   h1 {
     color: var(--bg-white);
+    font-family: cursive;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 28px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
   }
-input {
-  width: 400px;
-  height: 40px;
-  border-radius: 20px;
-  border: 1px solid var(--primary);
-  padding-left: 45px;
+  input {
+    width: 400px;
+    height: 40px;
+    border-radius: 20px;
+    border: 1px solid var(--primary);
+    padding-left: 45px;
 
-  background-image: url("../../assets/icons/magnifying-glass-solid-full.svg");
-  background-repeat: no-repeat;
-  background-position: 15px center; 
-  background-size: 20px;
+    background-image: url("../../assets/icons/magnifying-glass-solid-full.svg");
+    background-repeat: no-repeat;
+    background-position: 15px center;
+    background-size: 20px;
 
-  @media (max-width: 768px) {
-    width: 100%;
+    @media (max-width: 768px) {
+      width: 100%;
+    }
   }
 }
+
+#categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  align-items: center;
+  gap: 20px;
+
+  div {
+    border: 1px solid red;
+  }
 }
