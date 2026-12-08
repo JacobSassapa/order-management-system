@@ -1,0 +1,39 @@
+#hero {
+  background-image: url("../../assets/images/hero.jpg");
+  width: 100%;
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  background-size: cover;
+
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+
+  padding-top: 80px;
+  padding-left: 40px;
+
+  @media (max-width: 768px) {
+    padding: 40px;
+  }
+
+  h1 {
+    color: var(--bg-white);
+  }
+input {
+  width: 400px;
+  height: 40px;
+  border-radius: 20px;
+  border: 1px solid var(--primary);
+  padding-left: 45px;
+
+  background-image: url("../../assets/icons/magnifying-glass-solid-full.svg");
+  background-repeat: no-repeat;
+  background-position: 15px center; 
+  background-size: 20px;
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+}
+}
