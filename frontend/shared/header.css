@@ -9,6 +9,9 @@ header {
   nav {
     display: flex;
     justify-content: space-between;
+    img{
+      width: 150px;
+    }
 
     div {
       display: flex;
