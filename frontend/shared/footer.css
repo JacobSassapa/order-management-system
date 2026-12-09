@@ -1,0 +1,10 @@
+footer {
+  background-color: var(--primary);
+  margin-top: 50px;
+  padding-block: 20px;
+
+  & > div {
+    display: flex;
+    justify-content: space-around;
+  }
+}
