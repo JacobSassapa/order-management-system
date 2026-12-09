@@ -18,6 +18,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../styles/index.css" />
+    <script src="../js/custumer.js" defer></script>
   </head>
   <body>
     <header>
@@ -54,7 +55,35 @@
       </section>
       <section id="filterSection" class="container">
         <li>
-          <button>
+          <button class="btnfilter" data-categoria="Todos">
+            <img
+              src="../../assets/icons/utensils-solid-full.svg"
+              alt="Icone de Utensílios"
+            />
+            Todos
+          </button>
+        </li>
+
+        <li>
+          <button class="btnfilter" data-categoria="Grelhados">
+            <img
+              src="../../assets/icons/utensils-solid-full.svg"
+              alt="Icone de Utensílios"
+            />
+            Grelhados
+          </button>
+        </li>
+        <li>
+          <button class="btnfilter" data-categoria="Sobremesa">
+            <img
+              src="../../assets/icons/utensils-solid-full.svg"
+              alt="Icone de Utensílios"
+            />
+            Sobremesa
+          </button>
+        </li>
+        <li>
+          <button class="btnfilter" data-categoria="Entradas">
             <img
               src="../../assets/icons/utensils-solid-full.svg"
               alt="Icone de Utensílios"
@@ -63,35 +92,18 @@
           </button>
         </li>
         <li>
-          <button>
+          <button class="btnfilter" data-categoria="Bebida">
             <img
               src="../../assets/icons/utensils-solid-full.svg"
               alt="Icone de Utensílios"
             />
-            Entradas
-          </button>
-        </li>
-        <li>
-          <button>
-            <img
-              src="../../assets/icons/utensils-solid-full.svg"
-              alt="Icone de Utensílios"
-            />
-            Entradas
-          </button>
-        </li>
-        <li>
-          <button class="ativo">
-            <img
-              src="../../assets/icons/utensils-solid-full.svg"
-              alt="Icone de Utensílios"
-            />
-            Entradas
+            Bebida
           </button>
         </li>
       </section>
-      <section id="categories" class="container">
-        <!--Cards gerados automaticamente via JavaScript-->
+      <section class="container" id="categoriesSection">
+        <h2>Menu de hoje</h2>
+        <div class="categories" id="categories"></div>
       </section>
     </main>
   </body>
