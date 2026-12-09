@@ -19,12 +19,13 @@
     />
     <link rel="stylesheet" href="../styles/index.css" />
     <script src="../js/custumer.js" defer></script>
+    <script src="../../shared/header.js" defer></script>
   </head>
   <body>
     <header>
       <nav>
         <img src="../../assets/images/logo.png" alt="Logo" />
-        <div>
+        <ul>
           <li>
             <button>
               <img
@@ -43,14 +44,42 @@
             </button>
           </li>
           <li>
-            <button>
+            <button
+              id="btnHamburger"
+              type="button"
+              aria-label="Abrir menu"
+              aria-expanded="false"
+              aria-controls="navMobile"
+            >
               <img
                 src="../../assets/icons/menu_24dp_713412_FILL0_wght400_GRAD0_opsz24.svg"
-                alt="Icone do menu"
+                alt=""
               />
             </button>
           </li>
-        </div>
+        </ul>
+      </nav>
+      <nav id="navMobile" aria-label="Navegação móvel" hidden>
+        <ul>
+          <li>
+            <a href="#">
+              <img
+                src="../../assets/icons/cart-arrow-down-solid-full.svg"
+                alt=""
+              />
+              Pedidos
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <img
+                src="../../assets/icons/whatsapp-brands-solid-full.svg"
+                alt=""
+              />
+              Contacto
+            </a>
+          </li>
+        </ul>
       </nav>
     </header>
     <main>
@@ -74,8 +103,8 @@
         <li>
           <button class="btnfilter" data-categoria="Grelhados">
             <img
-              src="../../assets/icons/utensils-solid-full.svg"
-              alt="Icone de Utensílios"
+              src="../../assets/icons/bowl-food-solid-full.svg"
+              alt="Ícone de prato"
             />
             Grelhados
           </button>
@@ -83,8 +112,8 @@
         <li>
           <button class="btnfilter" data-categoria="Sobremesa">
             <img
-              src="../../assets/icons/utensils-solid-full.svg"
-              alt="Icone de Utensílios"
+              src="../../assets/icons/bowl-food-solid-full.svg"
+              alt="Ícone de sobremesa"
             />
             Sobremesa
           </button>
@@ -93,7 +122,7 @@
           <button class="btnfilter" data-categoria="Entradas">
             <img
               src="../../assets/icons/utensils-solid-full.svg"
-              alt="Icone de Utensílios"
+              alt="Ícone de talheres"
             />
             Entradas
           </button>
@@ -101,8 +130,8 @@
         <li>
           <button class="btnfilter" data-categoria="Bebida">
             <img
-              src="../../assets/icons/utensils-solid-full.svg"
-              alt="Icone de Utensílios"
+              src="../../assets/icons/mug-hot-solid-full.svg"
+              alt="Ícone de bebida"
             />
             Bebida
           </button>
