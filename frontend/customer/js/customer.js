@@ -182,9 +182,9 @@ const bntFilters = document.querySelectorAll(".btnfilter");
 
 bntFilters.forEach((btn) => {
   btn.addEventListener("click", () => {
-    // Remove a classe 'active' de todos os botões
+    // Remove a classe 'ativo' de todos os botões
     bntFilters.forEach((b) => b.classList.remove("ativo"));
-    // Adiciona a classe 'active' ao botão clicado
+    // Adiciona a classe 'ativo' ao botão clicado
     btn.classList.add("ativo");
 
     const categoria = btn.dataset.categoria;
@@ -193,7 +193,7 @@ bntFilters.forEach((btn) => {
   });
 });
 
-//Funcão para rednderizar os produtos
+//Funcão para renderizar os produtos
 const renderProducts = (products) => {
   categoriesSection.innerHTML = ""; // Limpa a seção antes de renderizar os produtos
 
