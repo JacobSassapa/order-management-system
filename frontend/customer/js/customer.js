@@ -176,6 +176,7 @@ const products = [
     disponivel: true,
   },
 ];
+let cart = [];
 
 const categoriesSection = document.querySelector("#categories");
 const bntFilters = document.querySelectorAll(".btnfilter");
@@ -222,6 +223,11 @@ const renderProducts = (products) => {
     </div>
   </div>
 `;
+
+    productCard.querySelector(".btn-add").addEventListener("click", () => {
+      addToCart(p);
+    });
+    
     categoriesSection.appendChild(productCard);
   });
 };
@@ -236,6 +242,12 @@ const filterProducts = (category) => {
     );
     renderProducts(filteredProducts);
   }
+};
+
+//Função para adicionar no carrinho
+const addToCart = (product) => {
+  cart = [...cart, product];
+  console.log(cart);
 };
 
 renderProducts(products);
