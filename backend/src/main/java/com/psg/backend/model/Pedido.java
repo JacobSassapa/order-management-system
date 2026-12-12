@@ -1,18 +1,17 @@
 package com.psg.backend.model;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
-public class ItemPedido {
+public class Pedido {
     private Long id;
-    private Integer quantidade;
-    private BigDecimal precoUnitario; // Salvar o preço na hora da compra (caso o produto mude de preço depois)
-    private BigDecimal subtotal;
-    
-    // Um item aponta para um pedido e para um produto
-    private Pedido pedido;
-    private Produto produto;
-
-    public ItemPedido() {}
+    private LocalDateTime dataHora;
+    private EstadoPedido estado;
+    private Mesa mesa;
+    private List<ItemPedido> itens = new ArrayList<>();
+    private BigDecimal total = BigDecimal.ZERO;
 
     // Getters e Setters...
     public Long getId() {
@@ -21,34 +20,35 @@ public class ItemPedido {
     public void setId(Long id) {
         this.id = id;
     }
-    public Integer getQuantidade() {
-        return quantidade;
+    public LocalDateTime getDataHora() {
+        return dataHora;
     }
-    public void setQuantidade(Integer quantidade) {
-        this.quantidade = quantidade;
+    public void setDataHora(LocalDateTime dataHora) {
+        this.dataHora = dataHora;
     }
-    public BigDecimal getPrecoUnitario() {
-        return precoUnitario;
+    public EstadoPedido getEstado() {
+        return estado;
     }
-    public void setPrecoUnitario(BigDecimal precoUnitario) {
-        this.precoUnitario = precoUnitario;
+    public void setEstado(EstadoPedido estado) {
+        this.estado = estado;
     }
-    public BigDecimal getSubtotal() {
-        return subtotal;
+    public Mesa getMesa() {
+        return mesa;
     }
-    public void setSubtotal(BigDecimal subtotal) {
-        this.subtotal = subtotal;
+    public void setMesa(Mesa mesa) {
+        this.mesa = mesa;
     }
-    public Pedido getPedido() {
-        return pedido;
+    public List<ItemPedido> getItens() {
+        return itens;
     }
-    public void setPedido(Pedido pedido) {
-        this.pedido = pedido;
+    public void setItens(List<ItemPedido> itens) {
+        this.itens = itens;
     }
-    public Produto getProduto() {
-        return produto;
+    public BigDecimal getTotal() {
+        return total;
     }
-    public void setProduto(Produto produto) {
-        this.produto = produto;
-    }  
+    public void setTotal(BigDecimal total) {
+        this.total = total;
+    }
+    
 }
