@@ -41,4 +41,9 @@ public class MesaService {
         mesa.setEstado(EstadoMesa.OCUPADA);
         return mesaRepository.save(mesa);
     }
+
+    public Mesa buscarPorNumero(Integer numero) {
+    return mesaRepository.findByNumero(numero)
+            .orElseThrow(() -> new RuntimeException("Mesa não encontrada com o número: " + numero));
+}
 }

@@ -1,12 +1,14 @@
 package com.psg.backend.model;
 
 import java.math.BigDecimal;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 public class ItemPedido {
     private Long id;
     private Integer quantidade;
     private BigDecimal precoUnitario;
     private BigDecimal subtotal;
+     @JsonIgnore
     private Pedido pedido;
     private Produto produto;
 
