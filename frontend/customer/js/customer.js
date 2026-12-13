@@ -1,3 +1,5 @@
+import { addToCart } from "../../shared/cart.js";
+
 const products = [
   // ==========================================
   // ENTRADAS
@@ -176,7 +178,6 @@ const products = [
     disponivel: true,
   },
 ];
-let cart = [];
 
 const categoriesSection = document.querySelector("#categories");
 const bntFilters = document.querySelectorAll(".btnfilter");
@@ -242,12 +243,6 @@ const filterProducts = (category) => {
     );
     renderProducts(filteredProducts);
   }
-};
-
-//Função para adicionar no carrinho
-const addToCart = (product) => {
-  cart = [...cart, product];
-  console.log(cart);
 };
 
 renderProducts(products);

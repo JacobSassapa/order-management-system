@@ -1,3 +1,10 @@
+export let cart = [];
+
+export const addToCart = (product) => {
+  cart = [...cart, product];
+  console.log(cart);
+};
+
 document.addEventListener("DOMContentLoaded", () => {
   const cartSidebar = document.getElementById("cart-sidebar");
   const cartOverlay = document.getElementById("cart-overlay");

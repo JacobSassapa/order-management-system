@@ -18,9 +18,8 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../styles/index.css" />
-    <script src="../js/customer.js" defer></script>
+    <script type="module" src="../js/customer.js"></script>
     <script src="../../shared/header.js" defer></script>
-    <script src="../../shared/cart.js" defer></script>
   </head>
   <body>
     <header>
@@ -189,22 +188,12 @@
       </div>
 
       <!-- Lista de Itens (Onde o JS vai injetar os produtos) -->
-      <div class="cart-items" id="cart-items">
-        
-      </div>
+      <div class="cart-items" id="cart-items"></div>
 
       <!-- Rodapé: Resumo e Botões -->
       <div class="cart-footer">
         <div class="cart-summary">
           <h3>Resumo do Pedido</h3>
-          <div class="summary-row">
-            <span>Subtotal</span>
-            <span id="cart-subtotal">0 Kz</span>
-          </div>
-          <div class="summary-row">
-            <span>Taxa de Entrega</span>
-            <span>1.000 Kz</span>
-          </div>
           <div class="summary-total">
             <span>Total</span>
             <span id="cart-total">1.000 Kz</span>
@@ -262,7 +251,10 @@
     <footer class="">
       <div class="container">
         <div>
-          <img src="../../assets/icons/user-regular-full.svg" alt="Icone de relogio" />
+          <img
+            src="../../assets/icons/user-regular-full.svg"
+            alt="Icone de relogio"
+          />
           <div>
             <h4>Horário de funcionamento</h4>
             <p>Todos os dias das 11h-22h</p>
