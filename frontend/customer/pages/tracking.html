@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+     <link
+      href="https://fonts.googleapis.com/css2?family=Poppins&display=swap"
+      rel="stylesheet"
+    />
+     <link
+      href="https://fonts.googleapis.com/css2?family=Lobster&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles/tracking.css" />
+        <script src="../../shared/header.js" defer></script>
+        <script src="../../shared/cart.js" defer></script>
+        <script src="../js/customer.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html">
+            <img src="../../assets/images/logo.png" alt="Logo" />
+            </a>
+
+            <ul>
+
+                <li>
+                    <button>
+                        <img src="../../assets/icons/whatsapp-brands-solid-full.svg" alt="" />
+                        <p>Contacto</p>
+                    </button>
+                </li>
+
+                <li>
+                    <button id="btn-open-cart">
+                        <img src="../../assets/icons/cart-plus-solid-full.svg" alt="Icone do Carrinho" />
+                    </button>
+                </li>
+
+                <li>
+                    <button id="btnHamburger" type="button" aria-label="Abrir menu" aria-expanded="false"
+                        aria-controls="navMobile">
+                        <img src="../../assets/icons/menu_24dp_713412_FILL0_wght400_GRAD0_opsz24.svg" alt="" />
+                    </button>
+                </li>
+            </ul>
+        </nav>
+        <nav id="navMobile" aria-label="Navegação móvel" hidden>
+            <ul>
+                <li>
+                    <a href="#">
+                        <img src="../../assets/icons/cart-arrow-down-solid-full.svg" alt="" />
+                        Home
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <img src="../../assets/icons/cart-arrow-down-solid-full.svg" alt="" />
+                        Pedidos
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <img src="../../assets/icons/whatsapp-brands-solid-full.svg" alt="" />
+                        Contacto
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+
+    //IMAGEM INICIAL APÓS O CABEÇALHO
+    <div class="imgBack">
+        <h1>Acompanhar pedido</h1>
+    </div>
+
+
+<!-- DIV PARA PESQUISA DO PEDIDO -->
+    <div class="pesquisa">
+
+        <section class="sec1">
+            <img src="../../assets/images/descobrir.png" alt="descobrir" width="50px" height="50px">
+            <figure style="margin-left: 30px;">
+                <h2>Digite o código do seu pedido</h2>
+                <p>Insira o código fornecido após a confirmação da compra</p>
+            </figure>
+        </section>
+            
+        <section class="sec2">
+            <input type="text" placeholder="Ex: 123456789">
+            <button class="btnConsult">
+                 <img
+              src="../../assets/images/procurar.png"
+              alt="lupa"
+            />
+            Consultar
+        </button>
+        </section>
+    </div>
+
+<!-- DIV PARA O STATUS DO PEDIDO -->
+    <div class="status" style="background-color: white;">
+
+        <section class="head">
+        <img src="../../assets/images/status.png" alt="Status do pedido" width="40px" height="40px"/>
+        <p style="margin-left: 10px;">Status do Pedido</p>
+        </section>
+
+        <div class="div-process">
+            <section class="process-left">
+
+                <div>
+                <img src="../../assets/images/Chapeu-chef.png" alt="Chapéu-chef" width="80px" height="80px"/>
+                </div>
+
+                <h2 style="color: #713412; font-weight: bold;">Pedido em Preparação</h2>
+                <p style="font-size: 14px; text-align: center;">Estamos preparando o seu pedido<br> com todo o cuidado.</p>
+
+            </section>
+
+            <section class="process-right">
+                <ul>
+                    <li>
+                        <h3>Pedido Recebido</h3>
+                        <p>12/11/2026 &bull; 13:45</p>
+
+                    </li>
+                    <li>
+                        Em preparação
+                         <p>12/11/2026 &bull; 14:30</p>
+                    </li>
+                    <li>
+                        Em Entrega
+                         <p>Aguardando o garçom</p>
+                    </li>
+                    <li>
+                        Entregue
+                         <p>12/11/2026 &bull; 14:50</p>
+                    </li>
+                </ul>
+            </section>
+        </div>
+    </div>
+
+
+</body>
+
+</html>
