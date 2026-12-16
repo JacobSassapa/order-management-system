@@ -25,17 +25,9 @@ li {
   list-style: none;
 }
 
-body {
-  background-color: var(--bg-main);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+:is(li, button):hover {
+  cursor: pointer;
 }
-
-main {
-  flex: 1;
-}
-
 .container {
   width: 100%;
   max-width: 1200px;

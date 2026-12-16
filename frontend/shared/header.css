@@ -28,7 +28,7 @@ header {
       gap: 1.9rem;
       align-items: center;
 
-      li:first-child button {
+      li:first-child a {
         display: flex;
         align-items: center;
 
