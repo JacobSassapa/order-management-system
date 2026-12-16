@@ -1,0 +1,8 @@
+@import url(../../shared/global.css);
+@import url(../../shared/headerAdmin.css);
+
+#layoutArea {
+  display: grid;
+  grid-template-columns: 15% 85%;
+  height: 100dvh;
+}
