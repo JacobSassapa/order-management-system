@@ -1,17 +1,23 @@
 package com.psg.backend.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "mesas")
 public class Mesa {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false, unique = true)
     private Integer numero;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
     private EstadoMesa estado;
 
     public Mesa() {}
-
-    public Mesa(Long id, Integer numero, EstadoMesa estado) {
-        this.id = id;
-        this.numero = numero;
-        this.estado = estado;
-    }
 
     public Long getId() {
         return id;

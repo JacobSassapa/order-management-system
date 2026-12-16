@@ -1,4 +1,4 @@
-package com.psg.backend.Service;
+package com.psg.backend.service;
 
 import com.psg.backend.model.EstadoMesa;
 import com.psg.backend.model.Mesa;
@@ -22,14 +22,12 @@ public class MesaService {
 
     public Mesa criar(Mesa mesa) {
         mesa.setId(null);
-        // Se não passar estado, começa como LIVRE
         if (mesa.getEstado() == null) {
             mesa.setEstado(EstadoMesa.LIVRE);
         }
         return mesaRepository.save(mesa);
     }
 
-    // Regra de Negócio: Abrir a mesa
     public Mesa abrirMesa(Integer numero) {
         Mesa mesa = mesaRepository.findByNumero(numero)
                 .orElseThrow(() -> new RuntimeException("Mesa não encontrada com o número: " + numero));
@@ -43,7 +41,7 @@ public class MesaService {
     }
 
     public Mesa buscarPorNumero(Integer numero) {
-    return mesaRepository.findByNumero(numero)
-            .orElseThrow(() -> new RuntimeException("Mesa não encontrada com o número: " + numero));
-}
+        return mesaRepository.findByNumero(numero)
+                .orElseThrow(() -> new RuntimeException("Mesa não encontrada com o número: " + numero));
+    }
 }

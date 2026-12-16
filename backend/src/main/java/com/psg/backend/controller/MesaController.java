@@ -1,7 +1,7 @@
 package com.psg.backend.controller;
 
 import com.psg.backend.model.Mesa;
-import com.psg.backend.Service.MesaService;
+import com.psg.backend.service.MesaService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

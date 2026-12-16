@@ -1,16 +1,36 @@
 package com.psg.backend.model;
 
-import java.math.BigDecimal;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
+import java.math.BigDecimal;
 
+@Entity
+@Table(name = "itens_pedido")
 public class ItemPedido {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false)
     private Integer quantidade;
+
+    @Column(name = "preco_unitario", nullable = false, precision = 10, scale = 2)
     private BigDecimal precoUnitario;
+
+    @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal subtotal;
-     @JsonIgnore
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "pedido_id", nullable = false)
     private Pedido pedido;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "produto_id", nullable = false)
     private Produto produto;
+
+    public ItemPedido() {}
 
     // Getters e Setters...
     public Long getId() {

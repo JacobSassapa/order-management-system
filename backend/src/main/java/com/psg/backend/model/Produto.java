@@ -1,33 +1,39 @@
 package com.psg.backend.model;
 
+import jakarta.persistence.*;
 import java.math.BigDecimal;
 
+@Entity
+@Table(name = "produtos")
 public class Produto {
-    // #region Atributos
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false, length = 100)
     private String nome;
+
+    @Column(columnDefinition = "TEXT")
     private String descricao;
+
+    @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal preco;
+
+    @Column(name = "imagem_url", length = 500)
     private String imagemUrl;
-    private boolean disponivel;
-    private boolean destaque;
+
+    @Column(nullable = false)
+    private boolean disponivel = true;
+
+    @Column(nullable = false)
+    private boolean destaque = false;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
     private Categoria categoria;
-    // #endregion
 
     public Produto() {}
-
-    public Produto(Long id, String nome, String descricao, BigDecimal preco,
-                   String imagemUrl, boolean disponivel, boolean destaque,
-                   Categoria categoria) {
-        this.id = id;
-        this.nome = nome;
-        this.descricao = descricao;
-        this.preco = preco;
-        this.imagemUrl = imagemUrl;
-        this.disponivel = disponivel;
-        this.destaque = destaque;
-        this.categoria = categoria;
-    }
 
     // #region Getters e Setters
     public Long getId() {

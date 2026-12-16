@@ -1,7 +1,7 @@
 package com.psg.backend.controller;
 
 import com.psg.backend.model.Produto;
-import com.psg.backend.Service.ProdutoService;
+import com.psg.backend.service.ProdutoService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

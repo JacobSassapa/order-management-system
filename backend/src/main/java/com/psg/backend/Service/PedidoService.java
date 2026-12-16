@@ -1,4 +1,4 @@
-package com.psg.backend.Service;
+package com.psg.backend.service;
 
 import com.psg.backend.model.*;
 import com.psg.backend.repository.PedidoRepository;

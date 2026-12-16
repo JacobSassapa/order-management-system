@@ -1,7 +1,7 @@
-package com.psg.backend.Service;
+package com.psg.backend.service;
 
 import com.psg.backend.model.Produto;
-import com.psg.backend.Repository.ProdutoRepository;
+import com.psg.backend.repository.ProdutoRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -42,8 +42,9 @@ public class ProdutoService {
     }
 
     public void deletar(Long id) {
-        if (!produtoRepository.deleteById(id)) {
+        if (!produtoRepository.existsById(id)) {
             throw new RuntimeException("Produto não encontrado com id: " + id);
         }
+        produtoRepository.deleteById(id);
     }
 }
