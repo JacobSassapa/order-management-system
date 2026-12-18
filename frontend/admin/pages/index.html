@@ -5,12 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Candelabros - Admin</title>
     <link rel="stylesheet" href="../style/index.css" />
+    <script src="../js/orders.js" defer></script>
   </head>
   <body>
     <div id="layoutArea">
       <aside class="sidebar">
         <nav>
-          <img src="../../assets/images/logo.png" alt="logo da candelabros" />
+          <img
+            src="../../assets/images/logo-white.png"
+            alt="logo da candelabros"
+          />
           <ul>
             <a href="#"><li class="active">Pedidos</li></a>
             <a href="#"><li>Pratos</li></a>
@@ -33,9 +37,111 @@
             <img src="" alt="imagem aqui" />
             <div>
               <h1>Bem-vindo, admin</h1>
-              <p>Gerencie os pedidos, os pratos e as mesas do seu restaurante!!!</p>
+              <p>
+                Gerencie os pedidos, os pratos e as mesas do seu restaurante!!!
+              </p>
             </div>
           </section>
+
+          <section class="orders-panel" aria-labelledby="ordersTitle">
+            <header class="orders-toolbar">
+              <h2 id="ordersTitle">
+                <img
+                  src="../../assets/icons/cart-shopping-solid-full.svg"
+                  alt=""
+                />
+                Pedidos
+              </h2>
+              <div class="orders-filters">
+                <label class="search-field" for="orderSearch">
+                  <img
+                    src="../../assets/icons/magnifying-glass-solid-full.svg"
+                    alt=""
+                  />
+                  <input
+                    id="orderSearch"
+                    type="search"
+                    placeholder="Pesquisar por código, cliente..."
+                    autocomplete="off"
+                  />
+                </label>
+                <label class="visually-hidden" for="statusFilter">
+                  Filtrar por estado
+                </label>
+                <select id="statusFilter">
+                  <option value="TODOS">Todos os estados</option>
+                  <option value="ABERTO">Pendente</option>
+                  <option value="EM_PREPARO">Em Preparação</option>
+                  <option value="PRONTO">Em Entrega</option>
+                  <option value="ENTREGUE">Entregue</option>
+                  <option value="CANCELADO">Cancelado</option>
+                </select>
+              </div>
+            </header>
+
+            <div class="table-scroll">
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Código</th>
+                    <th scope="col">Cliente</th>
+                    <th scope="col">Data do Pedido</th>
+                    <th scope="col">Total</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody"></tbody>
+              </table>
+            </div>
+
+            <footer class="orders-footer">
+              <p id="ordersCount" aria-live="polite"></p>
+              <nav
+                class="pagination"
+                id="ordersPagination"
+                aria-label="Paginação dos pedidos"
+              ></nav>
+            </footer>
+          </section>
+
+          <dialog class="order-dialog" id="orderDialog">
+            <form id="orderForm">
+              <h2 id="orderDialogTitle"></h2>
+              <p id="orderDialogDetails"></p>
+              <label
+                class="dialog-status-field"
+                id="dialogStatusField"
+                for="dialogOrderStatus"
+              >
+                Estado do pedido
+                <select id="dialogOrderStatus">
+                  <option value="ABERTO">Pendente</option>
+                  <option value="EM_PREPARO">Em Preparação</option>
+                  <option value="PRONTO">Em Entrega</option>
+                  <option value="ENTREGUE">Entregue</option>
+                  <option value="CANCELADO">Cancelado</option>
+                </select>
+              </label>
+              <div class="dialog-actions">
+                <button
+                  class="button-secondary"
+                  id="closeOrderDialog"
+                  type="button"
+                >
+                  Fechar
+                </button>
+                <button
+                  class="button-primary"
+                  id="saveOrder"
+                  type="submit"
+                  hidden
+                >
+                  Guardar
+                </button>
+              </div>
+            </form>
+          </dialog>
         </div>
       </main>
     </div>
