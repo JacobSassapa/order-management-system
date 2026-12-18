@@ -1,4 +1,4 @@
-package com.psg.backend.repository;
+ytpackage com.psg.backend.repository;
 
 import com.psg.backend.model.Mesa;
 import org.springframework.stereotype.Repository;

@@ -16,6 +16,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../styles/tracking.css" />
+         <script src="../js/tracking.js" defer></script>
         <script src="../../shared/header.js" defer></script>
         <script src="../../shared/cart.js" defer></script>
         <script src="../js/customer.js" defer></script>
@@ -107,42 +108,62 @@
     </div>
 
 <!-- DIV PARA O STATUS DO PEDIDO -->
-    <div class="status" style="background-color: white;">
+    <div class="status">
 
         <section class="head">
-        <img src="../../assets/images/status.png" alt="Status do pedido" width="40px" height="40px"/>
-        <p style="margin-left: 10px;">Status do Pedido</p>
+            <img src="../../assets/images/status.png" alt="Status do pedido" width="40px" height="40px"/>
+            <p style="margin-left: 10px;">Status do Pedido</p>
         </section>
 
         <div class="div-process">
+
+            <!-- LADO ESQUERDO: PROGRESSO DO PEDIDO -->
             <section class="process-left">
 
-                <div>
-                <img src="../../assets/images/Chapeu-chef.png" alt="Chapéu-chef" width="80px" height="80px"/>
+                <div class="chef-progress">
+
+                      <svg class="progress-circle" viewBox="0 0 220 220">
+
+                            <!-- Círculo de fundo -->
+                            <circle
+                                class="progress-track" cx="110" cy="110" r="95"/>
+
+                            <!-- Círculo animado -->
+                            <circle class="progress-bar" cx="110" cy="110" r="95"/>
+
+                         </svg>
+                    <!-- Ícone do chef -->
+                    <img src="../../assets/images/Chapeu-chef.png" alt="Chapéu-chef" width="80px" height="80px"/>
                 </div>
 
-                <h2 style="color: #713412; font-weight: bold;">Pedido em Preparação</h2>
-                <p style="font-size: 14px; text-align: center;">Estamos preparando o seu pedido<br> com todo o cuidado.</p>
+                <h2 id="status-title" style="color: #713412; font-weight: bold;">Pedido em Preparação</h2>
+                <p id="status-description" style="font-size: 14px; text-align: center;">Estamos preparando o seu pedido<br> com todo o cuidado.</p>
 
             </section>
 
+
+            <!-- LADO DIREITO: ETAPAS DO PEDIDO -->
             <section class="process-right">
-                <ul>
-                    <li>
+
+                <ul class="timeline">
+
+                    <li data-stage="0">
                         <h3>Pedido Recebido</h3>
                         <p>12/11/2026 &bull; 13:45</p>
-
                     </li>
-                    <li>
-                        Em preparação
+
+                    <li data-stage="1">
+                        <h3>Em preparação</h3>
                          <p>12/11/2026 &bull; 14:30</p>
                     </li>
-                    <li>
-                        Em Entrega
+
+                    <li data-stage="2">
+                        <h3>Em Entrega</h3>
                          <p>Aguardando o garçom</p>
                     </li>
-                    <li>
-                        Entregue
+
+                    <li data-stage="3">
+                        <h3>Entregue</h3>
                          <p>12/11/2026 &bull; 14:50</p>
                     </li>
                 </ul>
@@ -150,6 +171,21 @@
         </div>
     </div>
 
+<!-- TERCEIRA SECÇÃO -->
+ <div class="detalhes">
+    <section class="head">
+        <img src="../../assets/images/sheet.png" alt="folha" width="35px" height="35px" style="margin-right: 20px;"/>
+        <P>Detalhes do produto</P>
+    </section>
+
+    <section>
+        <div>
+            <b>Código de pedido:</b> <span id="order-code">123456789</span><br>
+            <b>Data de pedido:</b> <span id="order-code">12/05/2026 &bull 20:10</span><br>
+            <b>Categoria:</b> <span id="order-code">123456789</span><br>
+        </div>
+    </section>
+ </div>
 
 </body>
 
