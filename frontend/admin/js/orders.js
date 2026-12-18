@@ -8,31 +8,31 @@ const statusLabels = {
 
 const sampleOrders = [
   {
-    client: "João Silva",
+    mesa: { numero: 12 },
     date: "12/01/2026 – 14:30",
     total: 15000,
     status: "EM_PREPARO",
   },
   {
-    client: "Maria Santos",
+    mesa: { numero: 8 },
     date: "12/01/2026 – 13:20",
     total: 12000,
     status: "PRONTO",
   },
   {
-    client: "Carlos Mendes",
+    mesa: { numero: 5 },
     date: "12/01/2026 – 12:50",
     total: 18000,
     status: "ENTREGUE",
   },
   {
-    client: "Ana Costa",
+    mesa: { numero: 3 },
     date: "12/01/2026 – 12:30",
     total: 20000,
     status: "CANCELADO",
   },
   {
-    client: "Pedro Lima",
+    mesa: { numero: 15 },
     date: "12/01/2026 – 11:45",
     total: 14000,
     status: "ABERTO",
@@ -64,13 +64,18 @@ let selectedOrderId = null;
 const formatTotal = (total) =>
   `${new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 0 }).format(total)} Kz`;
 
+const getTableNumber = (order) =>
+  order.mesa?.numero ?? order.tableNumber ?? order.table ?? "-";
+
 const getFilteredOrders = () => {
   const search = searchInput.value.trim().toLocaleLowerCase("pt");
   const selectedStatus = statusFilter.value;
 
   return orders.filter((order) => {
     const matchesSearch =
-      `#PED${order.id} ${order.client}`.toLocaleLowerCase("pt").includes(search);
+      `#PED${order.id} Mesa ${getTableNumber(order)}`
+        .toLocaleLowerCase("pt")
+        .includes(search);
     const matchesStatus =
       selectedStatus === "TODOS" || order.status === selectedStatus;
 
@@ -124,7 +129,7 @@ const renderOrders = () => {
       const row = document.createElement("tr");
       row.innerHTML = `
         <td class="order-code">#PED${order.id}</td>
-        <td>${order.client}</td>
+        <td>Mesa ${getTableNumber(order)}</td>
         <td>${order.date}</td>
         <td>${formatTotal(order.total)}</td>
         <td><span class="order-status status-${order.status.toLowerCase()}">${statusLabels[order.status]}</span></td>
@@ -149,7 +154,7 @@ const openOrderDialog = (order, editing) => {
   dialogTitle.textContent = editing
     ? `Editar pedido #PED${order.id}`
     : `Pedido #PED${order.id}`;
-  dialogDetails.textContent = `Cliente: ${order.client}\nData: ${order.date}\nTotal: ${formatTotal(order.total)}\nEstado: ${statusLabels[order.status]}`;
+  dialogDetails.textContent = `Mesa: ${getTableNumber(order)}\nData: ${order.date}\nTotal: ${formatTotal(order.total)}\nEstado: ${statusLabels[order.status]}`;
   dialogStatusField.hidden = !editing;
   saveOrderButton.hidden = !editing;
   dialogOrderStatus.value = order.status;
