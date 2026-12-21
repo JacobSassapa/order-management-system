@@ -1,19 +1,10 @@
 @import url(../../shared/css/global.css);
+@import url(layout.css);
 @import url(../../shared/css/headerAdmin.css);
-
-
-body {
-  color: var(--primary-dark);
-  font-family: Arial, sans-serif;
-}
 
 main {
   min-width: 0;
   overflow-y: auto;
-}
-
-main > .container {
-  max-width: 1440px;
 }
 
 #welcomeSection {

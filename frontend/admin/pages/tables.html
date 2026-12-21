@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin-mesas</title>
+    <link rel="stylesheet" href="../style/tables.css" />
+    <script type="module" src="../js/tables.js"></script>
+  </head>
+  <body>
+    <div id="layoutArea">
+      <aside class="sidebar">
+        <nav>
+          <img
+            src="../../assets/images/logo-white.png"
+            alt="logo da candelabros"
+          />
+          <ul>
+            <a href="index.html"><li>Pedidos</li></a>
+            <a href="plates.html"><li>Pratos</li></a>
+            <a href="#"><li class="active">Mesas</li></a>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="">
+        <nav class="container">
+          <ul>
+            <li>Painel administrativo</li>
+            <li>
+              <button>admin</button>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="container">
+          <section id="welcomeSection">
+            <img src="../../assets/images/logowhite.png" alt="imagem aqui" />
+            <div>
+              <h1>Bem-vindo, admin</h1>
+              <p>
+                Gerencie os pedidos, os pratos e as mesas do seu restaurante!!!
+              </p>
+            </div>
+          </section>
+
+          <section
+            id="viewTables"
+            class="orders-panel"
+            aria-labelledby="tablesTitle"
+          >
+            <header class="orders-toolbar">
+              <h2 id="tablesTitle">
+                <img src="../../assets/icons/utensils-solid-full.svg" alt="" />
+                Mesas
+              </h2>
+              <div class="tables-toolbar-actions">
+                <label class="search-field" for="tableSearch">
+                  <img
+                    src="../../assets/icons/magnifying-glass-solid-full.svg"
+                    alt=""
+                  />
+                  <input
+                    id="tableSearch"
+                    type="search"
+                    placeholder="Pesquisar mesa..."
+                    autocomplete="off"
+                  />
+                </label>
+                <label class="visually-hidden" for="tableStatusFilter">
+                  Filtrar por estado
+                </label>
+                <select id="tableStatusFilter" class="table-status-filter">
+                  <option value="TODAS">Todos os estados</option>
+                  <option value="livre">Livre</option>
+                  <option value="ocupada">Ocupada</option>
+                  <option value="reservada">Reservada</option>
+                </select>
+                <button
+                  id="addTableButton"
+                  class="add-table-button"
+                  type="button"
+                >
+                  <span aria-hidden="true">+</span>
+                  Adicionar mesa
+                </button>
+              </div>
+            </header>
+
+            <div class="table-scroll">
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Número da mesa</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="tablesTableBody"></tbody>
+              </table>
+            </div>
+
+            <footer class="orders-footer">
+              <p id="tablesCount" aria-live="polite"></p>
+              <nav
+                class="pagination"
+                id="tablesPagination"
+                aria-label="Paginação das mesas"
+              ></nav>
+            </footer>
+          </section>
+        </div>
+
+        <dialog
+          class="table-dialog"
+          id="tableDialog"
+          aria-labelledby="tableDialogTitle"
+        >
+          <form id="tableForm">
+            <h2 id="tableDialogTitle">Adicionar mesa</h2>
+            <label for="tableNumber">Número da mesa</label>
+            <input
+              id="tableNumber"
+              name="numero"
+              type="text"
+              maxlength="20"
+              required
+            />
+            <label for="tableStatus">Estado</label>
+            <select id="tableStatus" name="status" required>
+              <option value="livre">Livre</option>
+              <option value="ocupada">Ocupada</option>
+              <option value="reservada">Reservada</option>
+            </select>
+            <div class="dialog-actions">
+              <button
+                class="button-secondary"
+                id="cancelTableButton"
+                type="button"
+              >
+                Cancelar
+              </button>
+              <button class="button-primary" id="saveTableButton" type="submit">
+                Guardar mesa
+              </button>
+            </div>
+          </form>
+        </dialog>
+      </main>
+    </div>
+  </body>
+</html>

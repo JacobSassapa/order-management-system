@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-br">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin-pratos</title>
     <link rel="stylesheet" href="../style/plates.css" />
+    <script type="module" src="../js/plates.js"></script>
   </head>
   <body>
     <div id="layoutArea">
@@ -17,7 +18,7 @@
           <ul>
             <a href="index.html"><li>Pedidos</li></a>
             <a href="#"><li class="active">Pratos</li></a>
-            <a href="#"><li>Mesas</li></a>
+            <a href="tables.html"><li>Mesas</li></a>
           </ul>
         </nav>
       </aside>
@@ -31,9 +32,10 @@
             </li>
           </ul>
         </nav>
+
         <div class="container">
           <section id="welcomeSection">
-            <img src="" alt="imagem aqui" />
+               <img src="../../assets/images/logowhite.png" alt="imagem aqui" />
             <div>
               <h1>Bem-vindo, admin</h1>
               <p>
@@ -41,7 +43,96 @@
               </p>
             </div>
           </section>
+
+          <section id="viewPlates" aria-labelledby="platesTitle">
+            <header class="plates-header">
+              <h2 id="platesTitle">
+                <img src="../../assets/icons/utensils-solid-full.svg" alt="" />
+                Pratos
+              </h2>
+              <button id="addPlateButton" class="add-plate-button" type="button">
+                <span aria-hidden="true">+</span>
+                Adicionar Prato
+              </button>
+            </header>
+            <div id="platesGrid" class="plates-grid"></div>
+          </section>
         </div>
+
+        <dialog
+          id="plateDialog"
+          class="plate-dialog"
+          aria-labelledby="plateDialogTitle"
+        >
+          <form id="plateForm">
+            <h2 id="plateDialogTitle">Adicionar prato</h2>
+
+            <label for="plateName">Nome do prato</label>
+            <input
+              id="plateName"
+              name="nome"
+              type="text"
+              required
+              maxlength="100"
+            />
+
+            <label for="plateCategory">Categoria</label>
+            <select id="plateCategory" name="categoria" required>
+              <option value="Entradas">Entradas</option>
+              <option value="Grelhados">Grelhados</option>
+              <option value="Sobremesa">Sobremesa</option>
+              <option value="Bebida">Bebida</option>
+            </select>
+
+            <label for="platePrice">Preço (Kz)</label>
+            <input
+              id="platePrice"
+              name="preco"
+              type="number"
+              min="1"
+              step="1"
+              required
+            />
+
+            <label for="plateDescription">Descrição</label>
+            <textarea
+              id="plateDescription"
+              name="descricao"
+              rows="3"
+              maxlength="300"
+            ></textarea>
+
+            <label for="plateImage">Endereço da imagem (opcional)</label>
+            <input id="plateImage" name="imagemUrl" type="url" />
+
+            <label class="availability-field" for="plateAvailability">
+              <input
+                id="plateAvailability"
+                name="disponivel"
+                type="checkbox"
+                checked
+              />
+              Disponível
+            </label>
+
+            <div class="plate-dialog-actions">
+              <button
+                class="plate-cancel-button"
+                type="button"
+                id="cancelPlateButton"
+              >
+                Cancelar
+              </button>
+              <button
+                class="plate-save-button"
+                type="submit"
+                id="savePlateButton"
+              >
+                Guardar prato
+              </button>
+            </div>
+          </form>
+        </dialog>
       </main>
     </div>
   </body>

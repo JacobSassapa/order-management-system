@@ -1,0 +1,43 @@
+@import url(../../shared/css/global.css);
+
+body {
+  color: var(--primary-dark);
+  font-family: Arial, sans-serif;
+}
+
+#layoutArea {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  height: 100dvh;
+
+  main > .container {
+    max-width: 1440px;
+  }
+
+  #welcomeSection {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 16px 0;
+    background-image: url(../../assets/images/hero.jpg);
+
+    margin-top: 15px;
+    height: 100px;
+    border-radius: 10px;
+
+    h1 {
+      color: var(--bg-main);
+      font-size: 24px;
+    }
+
+    p {
+      margin-top: 6px;
+      color: var(--bg-main);
+    }
+
+    img{
+      width: 120px;
+    }
+  }
+}
