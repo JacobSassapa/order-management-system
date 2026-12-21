@@ -1,4 +1,4 @@
-import { addToCart } from "../../shared/cart.js";
+import { addToCart } from "../../shared/js/cart.js";
 
 const products = [
   // ==========================================
