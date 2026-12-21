@@ -46,3 +46,9 @@ li {
   font-weight: 400;
   font-style: normal;
 }
+
+#layoutArea {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  height: 100dvh;
+}
