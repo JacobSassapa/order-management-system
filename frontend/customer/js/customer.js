@@ -54,17 +54,21 @@ const renderProducts = (products) => {
     categoriesSection.appendChild(productCard);
   });
 };
-
-//Funcão para filtrar os produtos
+// Função que aplica o filtro E limita sempre a 8 itens
 const filterProducts = (category) => {
-  if (category === "Todos") {
-    renderProducts(products);
-  } else {
-    const filteredProducts = products.filter(
-      (product) => product.categoria === category,
-    );
-    renderProducts(filteredProducts);
-  }
+  // 1. Filtra (ou pega todos, se for "Todos")
+  const base =
+    category === "Todos"
+      ? products
+      : products.filter((product) => product.categoria === category);
+
+  // 2. Corta SEMPRE para os primeiros 8
+  const limited = base.slice(0, 8);
+
+  // 3. Renderiza o resultado
+  renderProducts(limited);
 };
 
-renderProducts(products);
+document.addEventListener("DOMContentLoaded", () => {
+  filterProducts("Todos");
+});
