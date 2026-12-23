@@ -1,192 +1,218 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-     <link
+    <link
       href="https://fonts.googleapis.com/css2?family=Poppins&display=swap"
       rel="stylesheet"
     />
-     <link
+    <link
       href="https://fonts.googleapis.com/css2?family=Lobster&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../styles/tracking.css" />
-         <script src="../js/tracking.js" defer></script>
-        <script src="../../shared/js/header.js" defer></script>
-        <script src="../../shared/js/cart.js" defer></script>
-        <script src="../js/customer.js" defer></script>
-</head>
+    <script src="../js/tracking.js" defer></script>
+    <script src="../../shared/js/header.js" defer></script>
+    <script src="../../shared/js/cart.js" defer></script>
+    <script src="../js/customer.js" defer></script>
+  </head>
 
-<body>
-
+  <body>
     <header>
-        <nav>
+      <nav>
+        <img src="../../assets/images/logo.png" alt="Logo" />
+        <ul>
+          <li>
             <a href="index.html">
-            <img src="../../assets/images/logo.png" alt="Logo" />
+              <img
+                src="../../assets/icons/whatsapp-brands-solid-full.svg"
+                alt=""
+              />
+              <p>Home</p>
             </a>
-
-            <ul>
-
-                <li>
-                    <button>
-                        <img src="../../assets/icons/whatsapp-brands-solid-full.svg" alt="" />
-                        <p>Contacto</p>
-                    </button>
-                </li>
-
-                <li>
-                    <button id="btn-open-cart">
-                        <img src="../../assets/icons/cart-plus-solid-full.svg" alt="Icone do Carrinho" />
-                    </button>
-                </li>
-
-                <li>
-                    <button id="btnHamburger" type="button" aria-label="Abrir menu" aria-expanded="false"
-                        aria-controls="navMobile">
-                        <img src="../../assets/icons/menu_24dp_713412_FILL0_wght400_GRAD0_opsz24.svg" alt="" />
-                    </button>
-                </li>
-            </ul>
-        </nav>
-        <nav id="navMobile" aria-label="Navegação móvel" hidden>
-            <ul>
-                <li>
-                    <a href="#">
-                        <img src="../../assets/icons/cart-arrow-down-solid-full.svg" alt="" />
-                        Home
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
-                        <img src="../../assets/icons/cart-arrow-down-solid-full.svg" alt="" />
-                        Pedidos
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
-                        <img src="../../assets/icons/whatsapp-brands-solid-full.svg" alt="" />
-                        Contacto
-                    </a>
-                </li>
-            </ul>
-        </nav>
+          </li>
+          <li>
+            <button id="btn-open-cart">
+              <img
+                src="../../assets/icons/cart-plus-solid-full.svg"
+                alt="Icone do Carrinho"
+              />
+            </button>
+          </li>
+          <li>
+            <button
+              id="btnHamburger"
+              type="button"
+              aria-label="Abrir menu"
+              aria-expanded="false"
+              aria-controls="navMobile"
+            >
+              <img
+                src="../../assets/icons/menu_24dp_713412_FILL0_wght400_GRAD0_opsz24.svg"
+                alt=""
+              />
+            </button>
+          </li>
+        </ul>
+      </nav>
+      <nav id="navMobile" aria-label="Navegação móvel" hidden>
+        <ul>
+          <li>
+            <a href="#">
+              <img
+                src="../../assets/icons/cart-arrow-down-solid-full.svg"
+                alt=""
+              />
+              Home
+            </a>
+          </li>
+          <li>
+            <a href="../pages/tracking.html">
+              <img
+                src="../../assets/icons/cart-arrow-down-solid-full.svg"
+                alt=""
+              />
+              Pedidos
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <img
+                src="../../assets/icons/whatsapp-brands-solid-full.svg"
+                alt=""
+              />
+              Contacto
+            </a>
+          </li>
+        </ul>
+      </nav>
     </header>
-
 
     //IMAGEM INICIAL APÓS O CABEÇALHO
     <div class="imgBack">
-        <h1>Acompanhar pedido</h1>
+      <h1>Acompanhar pedido</h1>
     </div>
 
-
-<!-- DIV PARA PESQUISA DO PEDIDO -->
+    <!-- DIV PARA PESQUISA DO PEDIDO -->
     <div class="pesquisa">
+      <section class="sec1">
+        <img
+          src="../../assets/images/descobrir.png"
+          alt="descobrir"
+          width="50px"
+          height="50px"
+        />
+        <figure style="margin-left: 30px">
+          <h2>Digite o código do seu pedido</h2>
+          <p>Insira o código fornecido após a confirmação da compra</p>
+        </figure>
+      </section>
 
-        <section class="sec1">
-            <img src="../../assets/images/descobrir.png" alt="descobrir" width="50px" height="50px">
-            <figure style="margin-left: 30px;">
-                <h2>Digite o código do seu pedido</h2>
-                <p>Insira o código fornecido após a confirmação da compra</p>
-            </figure>
-        </section>
-            
-        <section class="sec2">
-            <input type="text" placeholder="Ex: 123456789">
-            <button class="btnConsult">
-                 <img
-              src="../../assets/images/procurar.png"
-              alt="lupa"
-            />
-            Consultar
+      <section class="sec2">
+        <input type="text" placeholder="Ex: 123456789" />
+        <button class="btnConsult">
+          <img src="../../assets/images/procurar.png" alt="lupa" />
+          Consultar
         </button>
-        </section>
+      </section>
     </div>
 
-<!-- DIV PARA O STATUS DO PEDIDO -->
+    <!-- DIV PARA O STATUS DO PEDIDO -->
     <div class="status">
+      <section class="head">
+        <img
+          src="../../assets/images/status.png"
+          alt="Status do pedido"
+          width="40px"
+          height="40px"
+        />
+        <p style="margin-left: 10px">Status do Pedido</p>
+      </section>
 
-        <section class="head">
-            <img src="../../assets/images/status.png" alt="Status do pedido" width="40px" height="40px"/>
-            <p style="margin-left: 10px;">Status do Pedido</p>
+      <div class="div-process">
+        <!-- LADO ESQUERDO: PROGRESSO DO PEDIDO -->
+        <section class="process-left">
+          <div class="chef-progress">
+            <svg class="progress-circle" viewBox="0 0 220 220">
+              <!-- Círculo de fundo -->
+              <circle class="progress-track" cx="110" cy="110" r="95" />
+
+              <!-- Círculo animado -->
+              <circle class="progress-bar" cx="110" cy="110" r="95" />
+            </svg>
+            <!-- Ícone do chef -->
+            <img
+              src="../../assets/images/Chapeu-chef.png"
+              alt="Chapéu-chef"
+              width="80px"
+              height="80px"
+            />
+          </div>
+
+          <h2 id="status-title" style="color: #713412; font-weight: bold">
+            Pedido em Preparação
+          </h2>
+          <p
+            id="status-description"
+            style="font-size: 14px; text-align: center"
+          >
+            Estamos preparando o seu pedido<br />
+            com todo o cuidado.
+          </p>
         </section>
 
-        <div class="div-process">
+        <!-- LADO DIREITO: ETAPAS DO PEDIDO -->
+        <section class="process-right">
+          <ul class="timeline">
+            <li data-stage="0">
+              <h3>Pedido Recebido</h3>
+              <p>12/11/2026 &bull; 13:45</p>
+            </li>
 
-            <!-- LADO ESQUERDO: PROGRESSO DO PEDIDO -->
-            <section class="process-left">
+            <li data-stage="1">
+              <h3>Em preparação</h3>
+              <p>12/11/2026 &bull; 14:30</p>
+            </li>
 
-                <div class="chef-progress">
+            <li data-stage="2">
+              <h3>Em Entrega</h3>
+              <p>Aguardando o garçom</p>
+            </li>
 
-                      <svg class="progress-circle" viewBox="0 0 220 220">
-
-                            <!-- Círculo de fundo -->
-                            <circle
-                                class="progress-track" cx="110" cy="110" r="95"/>
-
-                            <!-- Círculo animado -->
-                            <circle class="progress-bar" cx="110" cy="110" r="95"/>
-
-                         </svg>
-                    <!-- Ícone do chef -->
-                    <img src="../../assets/images/Chapeu-chef.png" alt="Chapéu-chef" width="80px" height="80px"/>
-                </div>
-
-                <h2 id="status-title" style="color: #713412; font-weight: bold;">Pedido em Preparação</h2>
-                <p id="status-description" style="font-size: 14px; text-align: center;">Estamos preparando o seu pedido<br> com todo o cuidado.</p>
-
-            </section>
-
-
-            <!-- LADO DIREITO: ETAPAS DO PEDIDO -->
-            <section class="process-right">
-
-                <ul class="timeline">
-
-                    <li data-stage="0">
-                        <h3>Pedido Recebido</h3>
-                        <p>12/11/2026 &bull; 13:45</p>
-                    </li>
-
-                    <li data-stage="1">
-                        <h3>Em preparação</h3>
-                         <p>12/11/2026 &bull; 14:30</p>
-                    </li>
-
-                    <li data-stage="2">
-                        <h3>Em Entrega</h3>
-                         <p>Aguardando o garçom</p>
-                    </li>
-
-                    <li data-stage="3">
-                        <h3>Entregue</h3>
-                         <p>12/11/2026 &bull; 14:50</p>
-                    </li>
-                </ul>
-            </section>
-        </div>
+            <li data-stage="3">
+              <h3>Entregue</h3>
+              <p>12/11/2026 &bull; 14:50</p>
+            </li>
+          </ul>
+        </section>
+      </div>
     </div>
 
-<!-- TERCEIRA SECÇÃO -->
- <div class="detalhes">
-    <section class="head">
-        <img src="../../assets/images/sheet.png" alt="folha" width="35px" height="35px" style="margin-right: 20px;"/>
-        <P>Detalhes do produto</P>
-    </section>
+    <!-- TERCEIRA SECÇÃO -->
+    <div class="detalhes">
+      <section class="head">
+        <img
+          src="../../assets/images/sheet.png"
+          alt="folha"
+          width="35px"
+          height="35px"
+          style="margin-right: 20px"
+        />
+        <p>Detalhes do produto</p>
+      </section>
 
-    <section>
+      <section>
         <div>
-            <b>Código de pedido:</b> <span id="order-code">123456789</span><br>
-            <b>Data de pedido:</b> <span id="order-code">12/05/2026 &bull 20:10</span><br>
-            <b>Categoria:</b> <span id="order-code">123456789</span><br>
+          <b>Código de pedido:</b> <span id="order-code">123456789</span><br />
+          <b>Data de pedido:</b>
+          <span id="order-code">12/05/2026 &bull 20:10</span><br />
+          <b>Categoria:</b> <span id="order-code">123456789</span><br />
         </div>
-    </section>
- </div>
-
-</body>
-
+      </section>
+    </div>
+  </body>
 </html>
