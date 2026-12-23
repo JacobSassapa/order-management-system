@@ -102,8 +102,20 @@ const createPlateCard = (product) => {
     `Remover ${product.nome}`,
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>',
   );
-  deleteButton.addEventListener("click", () => {
-    if (!window.confirm(`Remover o prato "${product.nome}"?`)) {
+  deleteButton.addEventListener("click", async () => {
+    const result = await window.Swal.fire({
+      icon: "warning",
+      title: "Remover prato?",
+      text: `Tem certeza que deseja remover "${product.nome}"?`,
+      showCancelButton: true,
+      confirmButtonText: "Sim, remover",
+      cancelButtonText: "Cancelar",
+      confirmButtonColor: "#713412",
+      cancelButtonColor: "#6b7280",
+      reverseButtons: true,
+    });
+
+    if (!result.isConfirmed) {
       return;
     }
 

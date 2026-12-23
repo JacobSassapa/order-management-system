@@ -224,7 +224,7 @@ pagination.addEventListener("click", (event) => {
   renderTables();
 });
 
-tableBody.addEventListener("click", (event) => {
+tableBody.addEventListener("click", async (event) => {
   if (!(event.target instanceof Element)) {
     return;
   }
@@ -246,10 +246,23 @@ tableBody.addEventListener("click", (event) => {
     return;
   }
 
-  if (
-    button.dataset.action === "delete" &&
-    window.confirm(`Eliminar a mesa ${table.numero}?`)
-  ) {
+  if (button.dataset.action === "delete") {
+    const result = await window.Swal.fire({
+      icon: "warning",
+      title: "Eliminar mesa?",
+      text: `Tem certeza que deseja eliminar a mesa ${table.numero}?`,
+      showCancelButton: true,
+      confirmButtonText: "Sim, eliminar",
+      cancelButtonText: "Cancelar",
+      confirmButtonColor: "#713412",
+      cancelButtonColor: "#6b7280",
+      reverseButtons: true,
+    });
+
+    if (!result.isConfirmed) {
+      return;
+    }
+
     tableList = tableList.filter(
       (item) => String(item.id) !== button.dataset.id,
     );
