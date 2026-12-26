@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Candelabros - Histórico de Pedidos</title>
+    <link rel="stylesheet" href="../style/history.css" />
+    <script src="../js/history.js" defer></script>
+  </head>
+  <body>
+    <div id="layoutArea">
+      <aside class="sidebar">
+        <nav>
+          <img
+            src="../../assets/images/logo-white.png"
+            alt="Logo da Candelabros"
+          />
+          <ul>
+            <a href="index.html">
+              <li>
+                <img
+                  src="../../assets/icons/shopping_cart_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
+                  alt=""
+                  aria-hidden="true"
+                />
+                Pedidos
+              </li>
+            </a>
+            <a href="plates.html">
+              <li>
+                <img
+                  src="../../assets/icons/restaurant_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
+                  alt=""
+                  aria-hidden="true"
+                />
+                Pratos
+              </li>
+            </a>
+            <a href="tables.html">
+              <li>
+                <img
+                  src="../../assets/icons/room_service_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24 (1).svg"
+                  alt=""
+                  aria-hidden="true"
+                />
+                Mesas
+              </li>
+            </a>
+            <a href="history.html" aria-current="page">
+              <li class="active">
+                <img
+                  src="../../assets/icons/hourglass_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
+                  alt=""
+                  aria-hidden="true"
+                />
+                Histórico
+              </li>
+            </a>
+          </ul>
+        </nav>
+      </aside>
+
+      <main>
+        <nav class="container">
+          <ul>
+            <li>Painel administrativo</li>
+            <li>
+              <button>admin</button>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="container">
+          <section class="history-hero" aria-labelledby="historyTitle">
+            <div>
+              <h1 id="historyTitle">Histórico de Pedidos</h1>
+              <p>Acompanhe os pedidos concluídos e cancelados no sistema.</p>
+            </div>
+          </section>
+
+          <section
+            id="historyPanel"
+            class="history-panel"
+            aria-labelledby="historyTableTitle"
+          >
+            <h2 id="historyTableTitle" class="visually-hidden">
+              Pedidos concluídos e cancelados
+            </h2>
+            <div class="history-filters">
+              <label class="history-search" for="historySearch">
+                <img
+                  src="../../assets/icons/magnifying-glass-solid-full.svg"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span class="visually-hidden">Pesquisar pedidos</span>
+                <input
+                  id="historySearch"
+                  type="search"
+                  placeholder="Pesquisar por cliente ou número do pedido..."
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="visually-hidden" for="periodFilter">
+                Filtrar por período
+              </label>
+              <select id="periodFilter" class="history-select">
+                <option value="TODOS">Todos os períodos</option>
+                <option value="7_DIAS">Últimos 7 dias</option>
+                <option value="30_DIAS">Últimos 30 dias</option>
+              </select>
+
+              <label class="visually-hidden" for="statusFilter">
+                Filtrar por status
+              </label>
+              <select id="statusFilter" class="history-select">
+                <option value="TODOS">Todos os status</option>
+                <option value="CONCLUIDO">Concluídos</option>
+                <option value="CANCELADO">Cancelados</option>
+              </select>
+
+              <button id="refreshHistory" class="refresh-button" type="button">
+                <span aria-hidden="true">↻</span>
+                Atualizar
+              </button>
+            </div>
+
+            <div class="history-table-scroll">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Nº Pedido</th>
+                    <th scope="col">Data e Hora</th>
+                    <th scope="col">Total</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody" aria-live="polite"></tbody>
+              </table>
+            </div>
+
+            <footer class="history-footer">
+              <p id="historyCount" aria-live="polite"></p>
+              <nav
+                id="historyPagination"
+                class="history-pagination"
+                aria-label="Paginação do histórico de pedidos"
+              ></nav>
+            </footer>
+          </section>
+        </div>
+
+        <dialog
+          id="historyOrderDialog"
+          class="history-dialog"
+          aria-labelledby="historyDialogTitle"
+        >
+          <div class="history-dialog-heading">
+            <h2 id="historyDialogTitle">Detalhes do pedido</h2>
+            <button
+              id="closeHistoryDialog"
+              class="dialog-close"
+              type="button"
+              aria-label="Fechar detalhes"
+            >
+              ×
+            </button>
+          </div>
+          <dl id="historyOrderDetails" class="history-order-details"></dl>
+        </dialog>
+      </main>
+    </div>
+  </body>
+</html>
