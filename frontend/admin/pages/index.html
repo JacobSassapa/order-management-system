@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Candelabros - Painel Principal</title>
+    <link rel="stylesheet" href="../style/index.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="module" src="../js/index.js"></script>
+  </head>
+  <body>
+    <div id="layoutArea">
+      <aside class="sidebar">
+        <nav>
+          <img
+            src="../../assets/images/logo-white.png"
+            alt="logo da candelabros"
+          />
+          <ul>
+            <a href="index.html" aria-current="page">
+              <li class="active">
+                <img
+                  src="../../assets/icons/chef_hat_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
+                  alt=""
+                  aria-hidden="true"
+                />
+                Painel Principal
+              </li>
+            </a>
+            <a href="orders.html">
+              <li>
+                <img
+                  src="../../assets/icons/shopping_cart_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
+                  alt=""
+                  aria-hidden="true"
+                />
+                Pedidos
+              </li>
+            </a>
+            <a href="plates.html">
+              <li>
+                <img
+                  src="../../assets/icons/restaurant_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
+                  alt=""
+                  aria-hidden="true"
+                />
+                Pratos
+              </li>
+            </a>
+            <a href="tables.html">
+              <li>
+                <img
+                  src="../../assets/icons/room_service_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24 (1).svg"
+                  alt=""
+                  aria-hidden="true"
+                />
+                Mesas
+              </li>
+            </a>
+            <a href="history.html">
+              <li>
+                <img
+                  src="../../assets/icons/hourglass_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
+                  alt=""
+                  aria-hidden="true"
+                />
+                Histórico
+              </li>
+            </a>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="">
+        <nav class="container">
+          <ul>
+            <li>Painel administrativo</li>
+            <li>
+              <button>admin</button>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="container">
+          <section id="welcomeSection">
+            <img src="../../assets/images/logowhite.png" alt="imagem aqui" />
+            <div>
+              <h1>Bem-vindo, admin</h1>
+              <p>
+                Gerencie os pedidos, os pratos e as mesas do seu restaurante!!!
+              </p>
+            </div>
+          </section>
+
+          <section id="resumeCards">
+            <a class="summary-card" href="orders.html">
+              <span class="summary-card-icon">
+                <img
+                  src="../../assets/icons/shopping_cart_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
+                  alt=""
+                  aria-hidden="true"
+                />
+              </span>
+              <span class="summary-card-content">
+                <span class="summary-card-label">Pedidos recentes</span>
+                <strong data-summary="recentOrders">—</strong>
+                <span class="summary-card-note">Últimos pedidos recebidos</span>
+              </span>
+            </a>
+
+            <a
+              class="summary-card summary-card-tables"
+              href="tables.html"
+            >
+              <span class="summary-card-icon">
+                <img
+                  src="../../assets/icons/room_service_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24 (1).svg"
+                  alt=""
+                  aria-hidden="true"
+                />
+              </span>
+              <span class="summary-card-content">
+                <span class="summary-card-label">Total de mesas</span>
+                <strong data-summary="totalTables">—</strong>
+                <span class="summary-card-note">Cadastradas no sistema</span>
+              </span>
+            </a>
+
+            <a
+              class="summary-card summary-card-plates"
+              href="plates.html"
+            >
+              <span class="summary-card-icon">
+                <img
+                  src="../../assets/icons/restaurant_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
+                  alt=""
+                  aria-hidden="true"
+                />
+              </span>
+              <span class="summary-card-content">
+                <span class="summary-card-label">Total de pratos</span>
+                <strong data-summary="totalPlates">—</strong>
+                <span class="summary-card-note">Itens no cardápio</span>
+              </span>
+            </a>
+
+            <a
+              class="summary-card summary-card-progress"
+              href="orders.html"
+            >
+              <span class="summary-card-icon">
+                <img
+                  src="../../assets/icons/hourglass_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
+                  alt=""
+                  aria-hidden="true"
+                />
+              </span>
+              <span class="summary-card-content">
+                <span class="summary-card-label">Pedidos ativos</span>
+                <strong data-summary="ordersInProgress">—</strong>
+                <span class="summary-card-note">
+                  Aguardando, em preparo ou entrega
+                </span>
+              </span>
+            </a>
+          </section>
+          <p id="summaryStatus" role="status" aria-live="polite" hidden></p>
+
+          <section class="dashboard-widgets" aria-label="Resumo do restaurante">
+            <section
+              class="dashboard-widget"
+              aria-labelledby="recentPlatesTitle"
+            >
+              <header class="dashboard-widget-header">
+                <h2 id="recentPlatesTitle">
+                  <img
+                    src="../../assets/icons/restaurant_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Pratos mais recentes
+                </h2>
+                <a class="dashboard-see-all" href="plates.html">
+                  Ver todos <span aria-hidden="true">→</span>
+                </a>
+              </header>
+              <div id="recentPlatesGrid" class="dashboard-plates-grid"></div>
+              <p id="recentPlatesEmpty" class="dashboard-empty" hidden>
+                Nenhum prato cadastrado.
+              </p>
+            </section>
+
+            <div class="dashboard-right-column">
+              <section
+                class="dashboard-widget"
+                aria-labelledby="recentOrdersTitle"
+              >
+                <header class="dashboard-widget-header">
+                  <h2 id="recentOrdersTitle">
+                    <img
+                      src="../../assets/icons/hourglass_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    Últimos pedidos
+                  </h2>
+                  <a class="dashboard-see-all" href="orders.html">
+                    Ver todos <span aria-hidden="true">→</span>
+                  </a>
+                </header>
+                <div class="dashboard-orders-scroll">
+                  <table class="dashboard-orders-table">
+                    <caption class="visually-hidden">
+                      Os três pedidos mais recentes
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Código</th>
+                        <th scope="col">Mesa</th>
+                        <th scope="col">Data</th>
+                        <th scope="col">Total</th>
+                        <th scope="col">Estado</th>
+                      </tr>
+                    </thead>
+                    <tbody id="recentOrdersBody"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section
+                class="dashboard-widget dashboard-tables-widget"
+                aria-labelledby="tableSummaryTitle"
+              >
+                <header class="dashboard-widget-header">
+                  <h2 id="tableSummaryTitle">Mesas por estado</h2>
+                  <a class="dashboard-see-all" href="tables.html">
+                    Ver mesas <span aria-hidden="true">→</span>
+                  </a>
+                </header>
+                <div class="dashboard-table-statuses">
+                  <article class="dashboard-table-status status-free">
+                    <span>Livres</span>
+                    <strong data-table-status="livre">—</strong>
+                  </article>
+                  <article class="dashboard-table-status status-occupied">
+                    <span>Ocupadas</span>
+                    <strong data-table-status="ocupada">—</strong>
+                  </article>
+                </div>
+              </section>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
