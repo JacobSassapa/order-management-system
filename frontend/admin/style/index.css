@@ -7,20 +7,6 @@ main {
   overflow-y: auto;
 }
 
-#welcomeSection {
-  padding: 16px 0;
-}
-
-#welcomeSection h1 {
-  color: var(--primary);
-  font-size: 24px;
-}
-
-#welcomeSection p {
-  margin-top: 6px;
-  color: #705b4b;
-}
-
 .orders-panel {
   margin: 20px 24px 28px;
   overflow: hidden;
