@@ -1,22 +1,10 @@
-const tables = [
-  { id: 1, numero: "#23421L", status: "livre" },
-  { id: 2, numero: "#85930M", status: "ocupada" },
-  { id: 3, numero: "#11204K", status: "reservada" },
-  { id: 4, numero: "#99812X", status: "livre" },
-  { id: 5, numero: "#44510B", status: "ocupada" },
-  { id: 6, numero: "#77209C", status: "livre" },
-  { id: 7, numero: "#60123R", status: "reservada" },
-  { id: 8, numero: "#30544P", status: "ocupada" },
-  { id: 9, numero: "#12987D", status: "livre" },
-  { id: 10, numero: "#55001F", status: "ocupada" },
-  { id: 11, numero: "#88321Z", status: "livre" },
-  { id: 12, numero: "#20847T", status: "reservada" },
-];
+import { abrirMesa, criarMesa, fetchMesas } from "../../shared/js/api.js";
 
 const statusLabels = {
   livre: "Livre",
   ocupada: "Ocupada",
   reservada: "Reservada",
+  fechando_conta: "A fechar conta",
 };
 const pageSize = 5;
 const tableBody = document.querySelector("#tablesTableBody");
@@ -29,7 +17,6 @@ const tableDialog = document.querySelector("#tableDialog");
 const tableForm = document.querySelector("#tableForm");
 const tableDialogTitle = document.querySelector("#tableDialogTitle");
 const tableNumberInput = document.querySelector("#tableNumber");
-const tableStatusInput = document.querySelector("#tableStatus");
 const saveTableButton = document.querySelector("#saveTableButton");
 const cancelTableButton = document.querySelector("#cancelTableButton");
 
@@ -44,18 +31,17 @@ if (
   !(tableForm instanceof HTMLFormElement) ||
   !tableDialogTitle ||
   !(tableNumberInput instanceof HTMLInputElement) ||
-  !(tableStatusInput instanceof HTMLSelectElement) ||
   !saveTableButton ||
   !cancelTableButton
 ) {
   throw new Error("Não foi possível inicializar a gestão de mesas.");
 }
 
-let tableList = tables.map((table) => ({ ...table }));
+let tableList = [];
 let currentPage = 1;
-let editingTableId = null;
-let nextTableId =
-  Math.max(0, ...tableList.map((table) => Number(table.id) || 0)) + 1;
+
+const getTableStatus = (table) =>
+  String(table.estado ?? "").toLocaleLowerCase("pt");
 
 const getFilteredTables = () => {
   const search = searchInput.value.trim().toLocaleLowerCase("pt");
@@ -66,7 +52,7 @@ const getFilteredTables = () => {
       .toLocaleLowerCase("pt")
       .includes(search);
     const matchesStatus =
-      selectedStatus === "TODAS" || table.status === selectedStatus;
+      selectedStatus === "TODAS" || getTableStatus(table) === selectedStatus;
 
     return matchesSearch && matchesStatus;
   });
@@ -135,33 +121,32 @@ const renderTables = () => {
       const actionsCell = document.createElement("td");
       const statusBadge = document.createElement("span");
       const actions = document.createElement("div");
-      const editButton = document.createElement("button");
-      const deleteButton = document.createElement("button");
+      const status = getTableStatus(table);
 
       idCell.className = "table-id";
       idCell.textContent = String(table.id);
-      numberCell.textContent = table.numero;
+      numberCell.textContent = String(table.numero);
 
-      statusBadge.className = `table-status table-status-${table.status}`;
-      statusBadge.textContent = statusLabels[table.status] || table.status;
+      statusBadge.className = `table-status table-status-${status}`;
+      statusBadge.textContent = statusLabels[status] || status;
       statusCell.append(statusBadge);
 
       actions.className = "table-actions";
-      editButton.className = "table-action table-action-primary";
-      editButton.type = "button";
-      editButton.dataset.action = "edit";
-      editButton.dataset.id = String(table.id);
-      editButton.setAttribute("aria-label", `Editar mesa ${table.numero}`);
-      editButton.textContent = "✎";
+      if (status === "livre") {
+        const openButton = document.createElement("button");
+        openButton.className = "table-action table-action-primary";
+        openButton.type = "button";
+        openButton.dataset.action = "open";
+        openButton.dataset.id = String(table.id);
+        openButton.setAttribute("aria-label", `Abrir mesa ${table.numero}`);
+        openButton.textContent = "Abrir mesa";
+        actions.append(openButton);
+      } else if (status === "ocupada") {
+        actions.textContent = "Em uso";
+      } else {
+        actions.textContent = "—";
+      }
 
-      deleteButton.className = "table-action table-action-delete";
-      deleteButton.type = "button";
-      deleteButton.dataset.action = "delete";
-      deleteButton.dataset.id = String(table.id);
-      deleteButton.setAttribute("aria-label", `Eliminar mesa ${table.numero}`);
-      deleteButton.textContent = "×";
-
-      actions.append(editButton, deleteButton);
       actionsCell.append(actions);
       row.append(idCell, numberCell, statusCell, actionsCell);
       tableBody.append(row);
@@ -177,7 +162,6 @@ const renderTables = () => {
 
 const resetTableForm = () => {
   tableForm.reset();
-  editingTableId = null;
   tableDialogTitle.textContent = "Adicionar mesa";
   saveTableButton.textContent = "Guardar mesa";
   tableNumberInput.setCustomValidity("");
@@ -185,17 +169,6 @@ const resetTableForm = () => {
 
 const openAddDialog = () => {
   resetTableForm();
-  tableDialog.showModal();
-  tableNumberInput.focus();
-};
-
-const openEditDialog = (table) => {
-  resetTableForm();
-  editingTableId = table.id;
-  tableDialogTitle.textContent = `Editar mesa ${table.numero}`;
-  saveTableButton.textContent = "Guardar alterações";
-  tableNumberInput.value = table.numero;
-  tableStatusInput.value = table.status;
   tableDialog.showModal();
   tableNumberInput.focus();
 };
@@ -229,7 +202,7 @@ tableBody.addEventListener("click", async (event) => {
     return;
   }
 
-  const button = event.target.closest("button[data-action]");
+  const button = event.target.closest('button[data-action="open"]');
   if (!(button instanceof HTMLButtonElement)) {
     return;
   }
@@ -241,76 +214,91 @@ tableBody.addEventListener("click", async (event) => {
     return;
   }
 
-  if (button.dataset.action === "edit") {
-    openEditDialog(table);
-    return;
-  }
-
-  if (button.dataset.action === "delete") {
-    const result = await window.Swal.fire({
-      icon: "warning",
-      title: "Eliminar mesa?",
-      text: `Tem certeza que deseja eliminar a mesa ${table.numero}?`,
-      showCancelButton: true,
-      confirmButtonText: "Sim, eliminar",
-      cancelButtonText: "Cancelar",
-      confirmButtonColor: "#713412",
-      cancelButtonColor: "#6b7280",
-      reverseButtons: true,
-    });
-
-    if (!result.isConfirmed) {
-      return;
-    }
-
-    tableList = tableList.filter(
-      (item) => String(item.id) !== button.dataset.id,
+  button.disabled = true;
+  try {
+    const openedTable = await abrirMesa(table.numero);
+    tableList = tableList.map((item) =>
+      String(item.id) === String(openedTable.id) ? openedTable : item,
     );
     renderTables();
+  } catch (error) {
+    console.error("Erro ao abrir mesa:", error);
+    await window.Swal.fire({
+      icon: "error",
+      title: "Não foi possível abrir a mesa",
+      text: "Verifique a ligação ao servidor e tente novamente.",
+    });
+    button.disabled = false;
   }
 });
 
 addTableButton.addEventListener("click", openAddDialog);
 cancelTableButton.addEventListener("click", () => tableDialog.close());
 tableDialog.addEventListener("close", resetTableForm);
+addTableButton.disabled = true;
 
-tableForm.addEventListener("submit", (event) => {
+tableForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  const numero = tableNumberInput.value.trim();
+  const numero = Number(tableNumberInput.value);
+  const validNumber = Number.isSafeInteger(numero) && numero > 0;
   const duplicateNumber = tableList.some(
-    (table) =>
-      table.numero.toLocaleLowerCase("pt") === numero.toLocaleLowerCase("pt") &&
-      String(table.id) !== String(editingTableId),
+    (table) => Number(table.numero) === numero,
   );
 
   tableNumberInput.setCustomValidity(
-    duplicateNumber ? "Já existe uma mesa com este número." : "",
+    !validNumber
+      ? "Introduza um número de mesa inteiro e positivo."
+      : duplicateNumber
+        ? "Já existe uma mesa com este número."
+        : "",
   );
   if (!tableForm.reportValidity()) {
     return;
   }
 
-  const updatedTable = {
-    id: editingTableId ?? nextTableId++,
-    numero,
-    status: tableStatusInput.value,
-  };
-
-  const isNewTable = editingTableId === null;
-  if (isNewTable) {
-    tableList = [...tableList, updatedTable];
+  saveTableButton.disabled = true;
+  try {
+    const createdTable = await criarMesa(numero);
+    tableList = [...tableList, createdTable];
     searchInput.value = "";
     statusFilter.value = "TODAS";
     currentPage = Math.ceil(tableList.length / pageSize);
-  } else {
-    tableList = tableList.map((table) =>
-      String(table.id) === String(editingTableId) ? updatedTable : table,
-    );
+    renderTables();
+    tableDialog.close();
+  } catch (error) {
+    console.error("Erro ao criar mesa:", error);
+    await window.Swal.fire({
+      icon: "error",
+      title: "Não foi possível criar a mesa",
+      text: "Verifique se o número já existe e tente novamente.",
+    });
+  } finally {
+    saveTableButton.disabled = false;
   }
-
-  renderTables();
-  tableDialog.close();
 });
 
-renderTables();
+const loadTables = async () => {
+  tableBody.innerHTML =
+    '<tr><td class="empty-tables" colspan="4">Carregando mesas...</td></tr>';
+
+  try {
+    const tables = await fetchMesas();
+    if (!Array.isArray(tables)) {
+      throw new Error("A resposta da API de mesas é inválida.");
+    }
+
+    tableList = tables;
+    renderTables();
+  } catch (error) {
+    console.error("Erro ao carregar mesas:", error);
+    tableBody.innerHTML =
+      '<tr><td class="empty-tables" colspan="4">Não foi possível carregar as mesas.</td></tr>';
+    countLabel.textContent = "";
+    pagination.replaceChildren();
+  } finally {
+    addTableButton.disabled = false;
+  }
+};
+
+loadTables();

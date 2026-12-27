@@ -1,3 +1,5 @@
+import { fetchPedidos } from "../../shared/js/api.js";
+
 const statusLabels = {
   ABERTO: "Pendente",
   EM_PREPARO: "Em Preparação",
@@ -6,45 +8,6 @@ const statusLabels = {
   CANCELADO: "Cancelado",
 };
 
-const sampleOrders = [
-  {
-    mesa: { numero: 12 },
-    date: "12/01/2026 – 14:30",
-    total: 15000,
-    status: "EM_PREPARO",
-  },
-  {
-    mesa: { numero: 8 },
-    date: "12/01/2026 – 13:20",
-    total: 12000,
-    status: "PRONTO",
-  },
-  {
-    mesa: { numero: 5 },
-    date: "12/01/2026 – 12:50",
-    total: 18000,
-    status: "ENTREGUE",
-  },
-  {
-    mesa: { numero: 3 },
-    date: "12/01/2026 – 12:30",
-    total: 20000,
-    status: "CANCELADO",
-  },
-  {
-    mesa: { numero: 15 },
-    date: "12/01/2026 – 11:45",
-    total: 14000,
-    status: "ABERTO",
-  },
-];
-
-// Dados locais de demonstração; substituir pela lista devolvida pela API.
-const orders = Array.from({ length: 25 }, (_, index) => ({
-  ...sampleOrders[index % sampleOrders.length],
-  id: 12345 - index,
-}));
-
 const pageSize = 5;
 const tableBody = document.querySelector("#ordersTableBody");
 const searchInput = document.querySelector("#orderSearch");
@@ -52,20 +15,32 @@ const statusFilter = document.querySelector("#statusFilter");
 const countLabel = document.querySelector("#ordersCount");
 const pagination = document.querySelector("#ordersPagination");
 const orderDialog = document.querySelector("#orderDialog");
-const orderForm = document.querySelector("#orderForm");
 const dialogTitle = document.querySelector("#orderDialogTitle");
 const dialogDetails = document.querySelector("#orderDialogDetails");
-const dialogStatusField = document.querySelector("#dialogStatusField");
-const dialogOrderStatus = document.querySelector("#dialogOrderStatus");
-const saveOrderButton = document.querySelector("#saveOrder");
 let currentPage = 1;
-let selectedOrderId = null;
+let orders = [];
 
 const formatTotal = (total) =>
   `${new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 0 }).format(total)} Kz`;
 
 const getTableNumber = (order) =>
   order.mesa?.numero ?? order.tableNumber ?? order.table ?? "-";
+
+const getOrderStatus = (order) => order.estado ?? order.status;
+const getOrderDate = (order) =>
+  order.dataHora ?? order.createdAt ?? order.created_at ?? order.date;
+const formatOrderDate = (order) => {
+  const date = new Date(getOrderDate(order));
+  return Number.isNaN(date.getTime())
+    ? "—"
+    : new Intl.DateTimeFormat("pt-PT", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      }).format(date);
+};
 
 const getFilteredOrders = () => {
   const search = searchInput.value.trim().toLocaleLowerCase("pt");
@@ -77,7 +52,7 @@ const getFilteredOrders = () => {
         .toLocaleLowerCase("pt")
         .includes(search);
     const matchesStatus =
-      selectedStatus === "TODOS" || order.status === selectedStatus;
+      selectedStatus === "TODOS" || getOrderStatus(order) === selectedStatus;
 
     return matchesSearch && matchesStatus;
   });
@@ -127,15 +102,16 @@ const renderOrders = () => {
   } else {
     visibleOrders.forEach((order) => {
       const row = document.createElement("tr");
+      const status = getOrderStatus(order) ?? "DESCONHECIDO";
       row.innerHTML = `
         <td class="order-code">#PED${order.id}</td>
         <td>Mesa ${getTableNumber(order)}</td>
-        <td>${order.date}</td>
+        <td>${formatOrderDate(order)}</td>
         <td>${formatTotal(order.total)}</td>
-        <td><span class="order-status status-${order.status.toLowerCase()}">${statusLabels[order.status]}</span></td>
+        <td><span class="order-status status-${status.toLowerCase()}">${statusLabels[status] ?? status}</span></td>
         <td>
           <div class="order-actions">
-            <button class="order-action order-action-primary" type="button" data-action="edit" data-id="${order.id}" aria-label="Editar pedido #PED${order.id}">✎</button>
+            <button class="order-action order-action-primary" type="button" data-action="details" data-id="${order.id}" aria-label="Ver pedido #PED${order.id}">⌕</button>
           </div>
         </td>`;
       tableBody.append(row);
@@ -149,15 +125,10 @@ const renderOrders = () => {
   renderPagination(pageCount);
 };
 
-const openOrderDialog = (order, editing) => {
-  selectedOrderId = order.id;
-  dialogTitle.textContent = editing
-    ? `Editar pedido #PED${order.id}`
-    : `Pedido #PED${order.id}`;
-  dialogDetails.textContent = `Mesa: ${getTableNumber(order)}\nData: ${order.date}\nTotal: ${formatTotal(order.total)}\nEstado: ${statusLabels[order.status]}`;
-  dialogStatusField.hidden = !editing;
-  saveOrderButton.hidden = !editing;
-  dialogOrderStatus.value = order.status;
+const openOrderDialog = (order) => {
+  const status = getOrderStatus(order) ?? "DESCONHECIDO";
+  dialogTitle.textContent = `Pedido #PED${order.id}`;
+  dialogDetails.textContent = `Mesa: ${getTableNumber(order)}\nData: ${formatOrderDate(order)}\nTotal: ${formatTotal(order.total)}\nEstado: ${statusLabels[status] ?? status}`;
   orderDialog.showModal();
 };
 
@@ -186,23 +157,34 @@ tableBody.addEventListener("click", (event) => {
   const order = orders.find((item) => item.id === Number(button.dataset.id));
   if (!order) return;
 
-  if (button.dataset.action === "edit") {
-    openOrderDialog(order, true);
+  if (button.dataset.action === "details") {
+    openOrderDialog(order);
   }
-});
-
-orderForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const order = orders.find((item) => item.id === selectedOrderId);
-  if (!order) return;
-
-  order.status = dialogOrderStatus.value;
-  orderDialog.close();
-  renderOrders();
 });
 
 document.querySelector("#closeOrderDialog").addEventListener("click", () => {
   orderDialog.close();
 });
 
-renderOrders();
+const loadOrders = async () => {
+  tableBody.innerHTML =
+    '<tr><td class="empty-orders" colspan="6">Carregando pedidos...</td></tr>';
+
+  try {
+    const response = await fetchPedidos();
+    if (!Array.isArray(response)) {
+      throw new Error("A resposta da API de pedidos é inválida.");
+    }
+
+    orders = response;
+    renderOrders();
+  } catch (error) {
+    console.error("Erro ao carregar pedidos:", error);
+    tableBody.innerHTML =
+      '<tr><td class="empty-orders" colspan="6">Não foi possível carregar os pedidos.</td></tr>';
+    countLabel.textContent = "";
+    pagination.replaceChildren();
+  }
+};
+
+loadOrders();

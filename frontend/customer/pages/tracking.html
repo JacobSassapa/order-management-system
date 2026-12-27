@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Acompanhar pedido - Candelabros</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,10 +15,8 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../styles/tracking.css" />
-    <script src="../js/tracking.js" defer></script>
+    <script type="module" src="../js/tracking.js"></script>
     <script src="../../shared/js/header.js" defer></script>
-    <script src="../../shared/js/cart.js" defer></script>
-    <script src="../js/customer.js" defer></script>
   </head>
 
   <body>
@@ -36,12 +34,12 @@
             </a>
           </li>
           <li>
-            <button id="btn-open-cart">
+            <a href="index.html" aria-label="Fazer novo pedido">
               <img
                 src="../../assets/icons/cart-plus-solid-full.svg"
-                alt="Icone do Carrinho"
+                alt=""
               />
-            </button>
+            </a>
           </li>
           <li>
             <button
@@ -113,8 +111,8 @@
       </section>
 
       <section class="sec2">
-        <input type="text" placeholder="Ex: 123456789" />
-        <button class="btnConsult">
+        <input id="orderSearchInput" type="text" placeholder="Ex: 123456789" />
+        <button id="btnConsult" class="btnConsult" type="button">
           <img src="../../assets/images/procurar.png" alt="lupa" />
           Consultar
         </button>
@@ -154,14 +152,13 @@
           </div>
 
           <h2 id="status-title" style="color: #713412; font-weight: bold">
-            Pedido em Preparação
+            Pedido não selecionado
           </h2>
           <p
             id="status-description"
             style="font-size: 14px; text-align: center"
           >
-            Estamos preparando o seu pedido<br />
-            com todo o cuidado.
+            Introduza o código do pedido para consultar o estado.
           </p>
         </section>
 
@@ -170,22 +167,22 @@
           <ul class="timeline">
             <li data-stage="0">
               <h3>Pedido Recebido</h3>
-              <p>12/11/2026 &bull; 13:45</p>
+              <p>Aguardando consulta</p>
             </li>
 
             <li data-stage="1">
               <h3>Em preparação</h3>
-              <p>12/11/2026 &bull; 14:30</p>
+              <p>Aguardando atualização</p>
             </li>
 
             <li data-stage="2">
               <h3>Em Entrega</h3>
-              <p>Aguardando o garçom</p>
+              <p>Aguardando atualização</p>
             </li>
 
             <li data-stage="3">
               <h3>Entregue</h3>
-              <p>12/11/2026 &bull; 14:50</p>
+              <p>Aguardando atualização</p>
             </li>
           </ul>
         </section>
@@ -202,15 +199,17 @@
           height="35px"
           style="margin-right: 20px"
         />
-        <p>Detalhes do produto</p>
+        <p>Detalhes do pedido</p>
       </section>
 
       <section>
         <div>
-          <b>Código de pedido:</b> <span id="order-code">123456789</span><br />
+          <b>Código de pedido:</b> <span id="order-code">—</span><br />
           <b>Data de pedido:</b>
-          <span id="order-code">12/05/2026 &bull 20:10</span><br />
-          <b>Categoria:</b> <span id="order-code">123456789</span><br />
+          <span id="order-date">—</span><br />
+          <b>Mesa:</b> <span id="order-table">—</span><br />
+          <b>Total:</b> <span id="order-total">—</span><br />
+          <b>Itens:</b> <span id="order-items">—</span><br />
         </div>
       </section>
     </div>

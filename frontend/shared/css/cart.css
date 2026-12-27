@@ -260,6 +260,25 @@
     border-top: 1px dashed rgba(113, 52, 18, 0.2);
     border-radius: 20px 20px 0 0;
 
+    .cart-table-field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 600;
+
+      input {
+        min-height: 40px;
+        padding: 8px 12px;
+        border: 1px solid var(--bg-beige);
+        border-radius: 10px;
+        color: var(--primary-dark);
+        background: #fff;
+        font: inherit;
+      }
+    }
+
     .cart-summary {
       h3 {
         font-family: cursive;

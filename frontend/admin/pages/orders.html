@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Candelabros - Admin</title>
     <link rel="stylesheet" href="../style/orders.css" />
-    <script src="../js/orders.js" defer></script>
+    <script type="module" src="../js/orders.js"></script>
   </head>
   <body>
     <div id="layoutArea">
@@ -85,7 +85,7 @@
             <div>
               <h1>Gestão de pedidos</h1>
               <p>
-                Acompanhe e atualize os pedidos recebidos pelo restaurante.
+                Acompanhe os pedidos recebidos pelo restaurante.
               </p>
             </div>
           </section>
@@ -135,7 +135,7 @@
                     <th scope="col">Data do Pedido</th>
                     <th scope="col">Total</th>
                     <th scope="col">Estado</th>
-                    <th scope="col">Ações</th>
+                    <th scope="col">Detalhes</th>
                   </tr>
                 </thead>
                 <tbody id="ordersTableBody"></tbody>
@@ -156,20 +156,6 @@
             <form id="orderForm">
               <h2 id="orderDialogTitle"></h2>
               <p id="orderDialogDetails"></p>
-              <label
-                class="dialog-status-field"
-                id="dialogStatusField"
-                for="dialogOrderStatus"
-              >
-                Estado do pedido
-                <select id="dialogOrderStatus">
-                  <option value="ABERTO">Pendente</option>
-                  <option value="EM_PREPARO">Em Preparação</option>
-                  <option value="PRONTO">Em Entrega</option>
-                  <option value="ENTREGUE">Entregue</option>
-                  <option value="CANCELADO">Cancelado</option>
-                </select>
-              </label>
               <div class="dialog-actions">
                 <button
                   class="button-secondary"
@@ -177,14 +163,6 @@
                   type="button"
                 >
                   Fechar
-                </button>
-                <button
-                  class="button-primary"
-                  id="saveOrder"
-                  type="submit"
-                  hidden
-                >
-                  Guardar
                 </button>
               </div>
             </form>

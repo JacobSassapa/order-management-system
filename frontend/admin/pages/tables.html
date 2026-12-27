@@ -87,7 +87,7 @@
             <div>
               <h1>Gestão de mesas</h1>
               <p>
-                Consulte e atualize o estado e a organização das mesas.
+                Consulte as mesas, cadastre novas e abra as que estão livres.
               </p>
             </div>
           </section>
@@ -123,6 +123,7 @@
                   <option value="livre">Livre</option>
                   <option value="ocupada">Ocupada</option>
                   <option value="reservada">Reservada</option>
+                  <option value="fechando_conta">A fechar conta</option>
                 </select>
                 <button
                   id="addTableButton"
@@ -134,6 +135,11 @@
                 </button>
               </div>
             </header>
+
+            <p class="tables-api-note">
+              O estado é atualizado no servidor. Fechar mesas ficará disponível
+              quando houver um endpoint para essa ação.
+            </p>
 
             <div class="table-scroll">
               <table class="orders-table">
@@ -171,16 +177,11 @@
             <input
               id="tableNumber"
               name="numero"
-              type="text"
-              maxlength="20"
+              type="number"
+              min="1"
+              step="1"
               required
             />
-            <label for="tableStatus">Estado</label>
-            <select id="tableStatus" name="status" required>
-              <option value="livre">Livre</option>
-              <option value="ocupada">Ocupada</option>
-              <option value="reservada">Reservada</option>
-            </select>
             <div class="dialog-actions">
               <button
                 class="button-secondary"

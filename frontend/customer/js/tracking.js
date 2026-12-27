@@ -1,94 +1,156 @@
-
-// 1. IDENTIFICAR OS ELEMENTOS DO HTML
+import { fetchPedidos } from "../../shared/js/api.js";
 
 const progressBar = document.querySelector(".progress-bar");
+const stages = [...document.querySelectorAll(".timeline li")];
+const title = document.querySelector("#status-title");
+const description = document.querySelector("#status-description");
+const orderInput = document.querySelector("#orderSearchInput");
+const consultButton = document.querySelector("#btnConsult");
 
-const etapas = document.querySelectorAll(".timeline li");
-
-const titulo = document.getElementById("status-title");
-
-const descricao = document.getElementById("status-description");
-
-
-// 2. DEFINIR OS ESTADOS DO PEDIDO
-
-const estados = [
-    {
-        titulo: "Pedido Recebido",
-        descricao: "Recebemos o seu pedido com sucesso!"
-    },
-
-    {
-        titulo: "Pedido em Preparação",
-        descricao: "Estamos preparando o seu pedido com todo o cuidado!"
-    },
-
-    {
-        titulo: "Pedido em Entrega",
-        descricao: "O seu pedido está a caminho!"
-    },
-
-    {
-        titulo: "Pedido Entregue",
-        descricao: "O seu pedido foi entregue. Bom apetite!"
-    }
+const statusStages = {
+  ABERTO: 0,
+  EM_PREPARO: 1,
+  PRONTO: 2,
+  ENTREGUE: 3,
+};
+const statusLabels = [
+  "Pedido Recebido",
+  "Pedido em Preparação",
+  "Pedido em Entrega",
+  "Pedido Entregue",
+];
+const statusDescriptions = [
+  "Recebemos o seu pedido com sucesso!",
+  "Estamos preparando o seu pedido com todo o cuidado.",
+  "O seu pedido está a caminho!",
+  "O seu pedido foi entregue. Bom apetite!",
 ];
 
+const formatDate = (value) => {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return "—";
+  }
 
-// 3. CONTROLAR O ESTADO ATUAL
+  return new Intl.DateTimeFormat("pt-PT", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+};
 
-function atualizarPedido(estadoAtual) {
+const formatTotal = (value) =>
+  `${new Intl.NumberFormat("pt-PT", {
+    maximumFractionDigits: 0,
+  }).format(Number(value))} Kz`;
 
-    // Verificar se o estado é válido
-    if (estadoAtual < 0 || estadoAtual > 3) {
-        return;
+const renderOrder = (order) => {
+  const orderStatus = String(order.estado ?? "").toUpperCase();
+  const currentStage = statusStages[orderStatus];
+  const isCancelled = orderStatus === "CANCELADO";
+
+  title.textContent = isCancelled
+    ? "Pedido cancelado"
+    : statusLabels[currentStage] ?? "Estado desconhecido";
+  description.textContent = isCancelled
+    ? "Este pedido foi cancelado."
+    : statusDescriptions[currentStage] ?? `Estado atual: ${orderStatus}`;
+
+  const progress =
+    isCancelled || currentStage === undefined
+      ? 0
+      : (currentStage + 1) / statusLabels.length;
+  const circumference = 2 * Math.PI * 95;
+  progressBar.style.strokeDashoffset = circumference * (1 - progress);
+
+  stages.forEach((stage, index) => {
+    stage.classList.remove("active", "completed", "pending");
+    if (isCancelled || currentStage === undefined) {
+      stage.classList.add("pending");
+    } else if (index < currentStage) {
+      stage.classList.add("completed");
+    } else if (index === currentStage) {
+      stage.classList.add("active");
+    } else {
+      stage.classList.add("pending");
     }
 
-    // Calcular o progresso
-    const progresso = (estadoAtual + 1) / 4;
+    const stageDate = stage.querySelector("p");
+    stageDate.textContent =
+      index === 0
+        ? formatDate(order.dataHora)
+        : !isCancelled && currentStage !== undefined && index <= currentStage
+          ? "Etapa concluída"
+          : "Aguardando atualização";
+  });
 
-    // Calcular o preenchimento do círculo
-    const circunferencia = 2 * Math.PI * 95;
+  document.querySelector("#order-code").textContent = `#PED${order.id}`;
+  document.querySelector("#order-date").textContent = formatDate(order.dataHora);
+  document.querySelector("#order-table").textContent = String(
+    order.mesa?.numero ?? "—",
+  );
+  document.querySelector("#order-total").textContent = formatTotal(order.total);
+  document.querySelector("#order-items").textContent =
+    order.itens
+      ?.map(
+        (item) =>
+          `${item.produto?.nome ?? "Produto"} × ${item.quantidade ?? 0}`,
+      )
+      .join(", ") || "—";
+};
 
-    const deslocamento =
-        circunferencia * (1 - progresso);
+const parseOrderId = (value) => {
+  const normalized = value.trim().replace(/^#?(?:PED)?/i, "");
+  const id = Number(normalized);
+  return Number.isSafeInteger(id) && id > 0 ? id : null;
+};
 
-    // Atualizar o círculo
-    progressBar.style.strokeDashoffset = deslocamento;
+const loadOrder = async (value) => {
+  const orderId = parseOrderId(value);
+  if (orderId === null) {
+    title.textContent = "Código de pedido inválido";
+    description.textContent = "Introduza um número de pedido válido.";
+    orderInput.focus();
+    return;
+  }
 
-    // Atualizar o título
-    titulo.textContent = estados[estadoAtual].titulo;
+  consultButton.disabled = true;
+  title.textContent = "A carregar pedido...";
 
-    // Atualizar a descrição
-    descricao.textContent = estados[estadoAtual].descricao;
+  try {
+    const orders = await fetchPedidos();
+    if (!Array.isArray(orders)) {
+      throw new Error("A resposta da API de pedidos é inválida.");
+    }
 
+    const order = orders.find((item) => Number(item.id) === orderId);
+    if (!order) {
+      title.textContent = "Pedido não encontrado";
+      description.textContent = "Confirme o código e tente novamente.";
+      return;
+    }
 
-    // 4. ATUALIZAR AS ETAPAS
+    renderOrder(order);
+  } catch (error) {
+    console.error("Erro ao consultar pedido:", error);
+    title.textContent = "Não foi possível consultar o pedido";
+    description.textContent = "Verifique a ligação ao servidor e tente novamente.";
+  } finally {
+    consultButton.disabled = false;
+  }
+};
 
-    etapas.forEach((etapa, indice) => {
+consultButton.addEventListener("click", () => loadOrder(orderInput.value));
+orderInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    loadOrder(orderInput.value);
+  }
+});
 
-        etapa.classList.remove(
-            "active",
-            "completed",
-            "pending"
-        );
-
-        if (indice < estadoAtual) {
-
-            etapa.classList.add("completed");
-
-        } else if (indice === estadoAtual) {
-
-            etapa.classList.add("active");
-
-        } else {
-
-            etapa.classList.add("pending");
-
-        }
-
-    });
+const requestedOrderId = new URLSearchParams(window.location.search).get("pedido");
+if (requestedOrderId) {
+  orderInput.value = requestedOrderId;
+  loadOrder(requestedOrderId);
 }
-
-// 5. INICIAR O PEDIDO
-atualizarPedido(3); // Estado inicial: Pedido em Entrega

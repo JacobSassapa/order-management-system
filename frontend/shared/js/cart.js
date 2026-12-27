@@ -1,11 +1,19 @@
+import { abrirMesa, criarPedido, fetchMesas } from "./api.js";
+
 export let cart = [];
 const cartItems = document.querySelector("#cart-items");
+const cartTotal = document.querySelector("#cart-total");
 
 const formatPrice = (price) =>
   `${new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 2 }).format(price)} Kz`;
 
 const renderCart = () => {
   cartItems.replaceChildren();
+  const total = cart.reduce(
+    (sum, { product, quantity }) => sum + Number(product.preco) * quantity,
+    0,
+  );
+  cartTotal.textContent = formatPrice(total);
 
   if (cart.length === 0) {
     const emptyMessage = document.createElement("p");
@@ -132,6 +140,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnContinueShopping = document.getElementById("btn-continue-shopping");
 
   const btnOpenCart = document.getElementById("btn-open-cart");
+  const btnCheckout = document.querySelector(".btn-checkout");
+  const btnClearCart = document.querySelector(".btn-clear-cart");
+  const tableNumberInput = document.getElementById("cart-table-number");
 
   const openCart = () => {
     cartSidebar.classList.add("active");
@@ -158,4 +169,61 @@ document.addEventListener("DOMContentLoaded", () => {
   btnCloseCart.addEventListener("click", closeCart);
   btnContinueShopping.addEventListener("click", closeCart);
   cartOverlay.addEventListener("click", closeCart);
+
+  btnClearCart.addEventListener("click", () => {
+    cart = [];
+    renderCart();
+  });
+
+  btnCheckout.addEventListener("click", async () => {
+    if (cart.length === 0) {
+      window.alert("Adicione produtos ao carrinho antes de finalizar.");
+      return;
+    }
+
+    const tableNumber = Number(tableNumberInput.value);
+    if (!Number.isSafeInteger(tableNumber) || tableNumber < 1) {
+      tableNumberInput.reportValidity();
+      tableNumberInput.focus();
+      return;
+    }
+
+    btnCheckout.disabled = true;
+    try {
+      const tables = await fetchMesas();
+      const table = tables.find(
+        (item) => Number(item.numero) === tableNumber,
+      );
+      if (!table) {
+        throw new Error(`A mesa ${tableNumber} não está cadastrada.`);
+      }
+
+      const tableStatus = String(table.estado).toUpperCase();
+      if (tableStatus === "LIVRE") {
+        await abrirMesa(tableNumber);
+      } else if (tableStatus !== "OCUPADA") {
+        throw new Error(`A mesa ${tableNumber} não está disponível.`);
+      }
+
+      const order = await criarPedido({
+        numeroMesa: tableNumber,
+        itens: cart.map(({ product, quantity }) => ({
+          produtoId: product.id,
+          quantidade: quantity,
+        })),
+      });
+      if (order?.id === undefined || order?.id === null) {
+        throw new Error("A API não devolveu o identificador do pedido.");
+      }
+
+      cart = [];
+      renderCart();
+      window.location.href = `tracking.html?pedido=${encodeURIComponent(order.id)}`;
+    } catch (error) {
+      console.error("Erro ao finalizar o pedido:", error);
+      window.alert(error.message || "Não foi possível finalizar o pedido.");
+    } finally {
+      btnCheckout.disabled = false;
+    }
+  });
 });

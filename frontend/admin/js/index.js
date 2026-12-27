@@ -1,4 +1,5 @@
-import { products } from "../../shared/js/products.js";
+import { getProducts } from "../../shared/js/products.js";
+import { fetchMesas, fetchPedidos } from "../../shared/js/api.js";
 
 const summaryElements = {
   recentOrders: document.querySelector('[data-summary="recentOrders"]'),
@@ -26,44 +27,6 @@ if (
   throw new Error("Não foi possível inicializar o painel principal.");
 }
 
-const demoRecentOrders = [
-  {
-    id: 12345,
-    mesa: { numero: 12 },
-    createdAt: "2026-01-12T14:30:00",
-    total: 15000,
-    status: "EM_PREPARO",
-  },
-  {
-    id: 12344,
-    mesa: { numero: 8 },
-    createdAt: "2026-01-12T13:20:00",
-    total: 12000,
-    status: "PRONTO",
-  },
-  {
-    id: 12343,
-    mesa: { numero: 5 },
-    createdAt: "2026-01-12T12:50:00",
-    total: 18000,
-    status: "ENTREGUE",
-  },
-  {
-    id: 12342,
-    mesa: { numero: 3 },
-    createdAt: "2026-01-12T12:30:00",
-    total: 20000,
-    status: "CANCELADO",
-  },
-  {
-    id: 12341,
-    mesa: { numero: 15 },
-    createdAt: "2026-01-12T11:45:00",
-    total: 14000,
-    status: "ABERTO",
-  },
-];
-
 const getProductCreationTime = (product) => {
   const creationDate = product.createdAt ?? product.created_at;
   const timestamp = creationDate ? Date.parse(creationDate) : Number.NaN;
@@ -71,25 +34,52 @@ const getProductCreationTime = (product) => {
 };
 
 const getOrderCreationTime = (order) => {
-  const creationDate = order.createdAt ?? order.created_at ?? order.date;
+  const creationDate =
+    order.dataHora ?? order.createdAt ?? order.created_at ?? order.date;
   const timestamp = creationDate ? Date.parse(creationDate) : Number.NaN;
   return Number.isFinite(timestamp) ? timestamp : Number(order.id) || 0;
 };
 
-const getDashboardSummary = async () => ({
-  recentOrders: 5,
-  totalTables: 12,
-  totalPlates: products.length,
-  ordersInProgress: 15,
-  tableStatusCounts: {
-    livre: 5,
-    ocupada: 4,
-  },
-  latestOrders: demoRecentOrders,
-  latestPlates: [...products]
-    .sort((first, second) => getProductCreationTime(second) - getProductCreationTime(first))
-    .slice(0, 4),
-});
+const getDashboardSummary = async () => {
+  const [products, tables, orders] = await Promise.all([
+    getProducts(),
+    fetchMesas(),
+    fetchPedidos(),
+  ]);
+  const tableStatusCounts = {
+    livre: 0,
+    ocupada: 0,
+  };
+  tables.forEach((table) => {
+    const status = String(table.estado ?? "").toLocaleLowerCase("pt");
+    if (status in tableStatusCounts) {
+      tableStatusCounts[status] += 1;
+    }
+  });
+  const inProgressStatuses = new Set(["ABERTO", "EM_PREPARO", "PRONTO"]);
+
+  return {
+    recentOrders: Math.min(orders.length, 5),
+    totalTables: tables.length,
+    totalPlates: products.length,
+    ordersInProgress: orders.filter((order) =>
+      inProgressStatuses.has(order.estado),
+    ).length,
+    tableStatusCounts,
+    latestOrders: [...orders]
+      .sort(
+        (first, second) =>
+          getOrderCreationTime(second) - getOrderCreationTime(first),
+      )
+      .slice(0, 5),
+    latestPlates: [...products]
+      .sort(
+        (first, second) =>
+          getProductCreationTime(second) - getProductCreationTime(first),
+      )
+      .slice(0, 4),
+  };
+};
 
 const formatTotal = (total) => {
   const amount = Number(total);
@@ -186,8 +176,9 @@ const renderRecentOrders = (orders) => {
     const totalCell = document.createElement("td");
     const statusCell = document.createElement("td");
     const statusBadge = document.createElement("span");
-    const status = statusStyles[order.status] ?? [
-      order.status ?? "Desconhecido",
+    const orderStatus = order.estado ?? order.status;
+    const status = statusStyles[orderStatus] ?? [
+      orderStatus ?? "Desconhecido",
       "status-unknown",
     ];
     const orderCode = order.code ?? order.codigo ?? `#PED${order.id}`;
@@ -200,7 +191,7 @@ const renderRecentOrders = (orders) => {
         ? "—"
         : `Mesa ${tableNumber}`;
     dateCell.textContent = formatOrderDate(
-      order.createdAt ?? order.created_at ?? order.date,
+      order.dataHora ?? order.createdAt ?? order.created_at ?? order.date,
     );
     totalCell.textContent = formatTotal(Number(order.total));
     statusBadge.className = `dashboard-order-status ${status[1]}`;

@@ -1,89 +1,4 @@
-const mockHistoryOrders = [
-  {
-    id: 125,
-    customer: "João Silva",
-    createdAt: "2026-12-07T19:45:00",
-    total: 17500,
-    status: "ENTREGUE",
-  },
-  {
-    id: 124,
-    customer: "Maria Santos",
-    createdAt: "2026-12-07T18:30:00",
-    total: 12000,
-    status: "EM_PREPARO",
-  },
-  {
-    id: 123,
-    customer: "Carlos Mendes",
-    createdAt: "2026-12-07T17:20:00",
-    total: 22500,
-    status: "ABERTO",
-  },
-  {
-    id: 122,
-    customer: "Ana Pereira",
-    createdAt: "2026-12-07T15:10:00",
-    total: 15000,
-    status: "ENTREGUE",
-  },
-  {
-    id: 121,
-    customer: "Pedro Oliveira",
-    createdAt: "2026-12-07T13:55:00",
-    total: 20000,
-    status: "CANCELADO",
-  },
-  {
-    id: 120,
-    customer: "Fernanda Costa",
-    createdAt: "2026-12-07T12:40:00",
-    total: 18000,
-    status: "ENTREGUE",
-  },
-  {
-    id: 119,
-    customer: "Lucas Ferreira",
-    createdAt: "2026-12-06T20:15:00",
-    total: 14500,
-    status: "CANCELADO",
-  },
-  {
-    id: 118,
-    customer: "Beatriz Almeida",
-    createdAt: "2026-12-06T19:05:00",
-    total: 31000,
-    status: "ENTREGUE",
-  },
-  {
-    id: 117,
-    customer: "Rafael Costa",
-    createdAt: "2026-12-06T17:40:00",
-    total: 9500,
-    status: "CANCELADO",
-  },
-  {
-    id: 116,
-    customer: "Mariana Rocha",
-    createdAt: "2026-12-06T16:25:00",
-    total: 26500,
-    status: "ENTREGUE",
-  },
-  {
-    id: 115,
-    customer: "Tiago Martins",
-    createdAt: "2026-12-05T21:10:00",
-    total: 19000,
-    status: "ENTREGUE",
-  },
-  {
-    id: 114,
-    customer: "Carla Gomes",
-    createdAt: "2026-12-05T18:50:00",
-    total: 16000,
-    status: "CANCELADO",
-  },
-];
+import { fetchPedidos } from "../../shared/js/api.js";
 
 const pageSize = 6;
 const historyBody = document.querySelector("#historyTableBody");
@@ -131,9 +46,8 @@ const formatOrderDate = (date) =>
     minute: "2-digit",
   }).format(new Date(date)).replace(",", " –");
 
-const getOrderDate = (order) => order.createdAt ?? order.date;
-
-const getOrdersFromSource = async () => mockHistoryOrders;
+const getOrderDate = (order) =>
+  order.dataHora ?? order.createdAt ?? order.created_at ?? order.date;
 
 const addCell = (row, text, className = "") => {
   const cell = document.createElement("td");
@@ -154,11 +68,11 @@ const getFilteredOrders = () => {
     : null;
 
   return historyOrders.filter((order) => {
-    const status = getCanonicalStatus(order.status);
+    const status = getCanonicalStatus(order.estado ?? order.status);
     if (!status) return false;
 
     const matchesStatus = selectedStatus === "TODOS" || status === selectedStatus;
-    const searchableText = `${getOrderNumber(order)} ${order.customer ?? ""}`
+    const searchableText = `${getOrderNumber(order)} ${order.mesa?.numero ?? ""}`
       .toLocaleLowerCase("pt");
     const matchesSearch = searchableText.includes(searchTerm);
     const orderDate = new Date(getOrderDate(order));
@@ -213,7 +127,7 @@ const renderOrders = () => {
     historyBody.append(row);
   } else {
     visibleOrders.forEach((order) => {
-      const status = getCanonicalStatus(order.status);
+      const status = getCanonicalStatus(order.estado ?? order.status);
       const row = document.createElement("tr");
       addCell(row, getOrderNumber(order), "history-order-number");
       addCell(row, formatOrderDate(getOrderDate(order)));
@@ -265,12 +179,14 @@ const openOrderDetails = (order) => {
   historyDetails.replaceChildren();
 
   const details = [
-    ["Cliente", order.customer ?? "Cliente não informado"],
+    ["Mesa", String(order.mesa?.numero ?? "Não informada")],
     ["Data e hora", formatOrderDate(getOrderDate(order))],
     ["Total", formatTotal(order.total)],
     [
       "Status",
-      getCanonicalStatus(order.status) === "CONCLUIDO" ? "Concluído" : "Cancelado",
+      getCanonicalStatus(order.estado ?? order.status) === "CONCLUIDO"
+        ? "Concluído"
+        : "Cancelado",
     ],
   ];
 
@@ -295,7 +211,10 @@ const loadOrders = async () => {
   historyBody.append(loadingRow);
 
   try {
-    historyOrders = await getOrdersFromSource();
+    historyOrders = await fetchPedidos();
+    if (!Array.isArray(historyOrders)) {
+      throw new Error("A resposta da API de pedidos é inválida.");
+    }
     currentPage = 1;
     renderOrders();
   } catch (error) {

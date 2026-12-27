@@ -29,25 +29,36 @@ const renderProducts = (products) => {
     productCard.classList.add("product-card");
     productCard.setAttribute("data-categoria", p.categoria);
 
-    productCard.innerHTML = `
-      <div class="img-container">
-        <img src="${p.imagemUrl}" alt="${p.nome}" />
-        <span class="badge">${p.categoria}</span>
-      </div>
-      
-      <div class="card-info">
-        <h3>${p.nome}</h3>
-        
-        <div class="card-footer">
-          <span class="preco">${p.preco} Kz</span>
-          <button class="btn-add">+</button>
-        </div>
-      </div>
-    `;
+    const imageContainer = document.createElement("div");
+    imageContainer.className = "img-container";
+    const image = document.createElement("img");
+    image.src = p.imagemUrl || "";
+    image.alt = p.nome;
+    const categoryBadge = document.createElement("span");
+    categoryBadge.className = "badge";
+    categoryBadge.textContent = p.categoria;
+    imageContainer.append(image, categoryBadge);
 
-    productCard.querySelector(".btn-add").addEventListener("click", () => {
+    const cardInfo = document.createElement("div");
+    cardInfo.className = "card-info";
+    const name = document.createElement("h3");
+    name.textContent = p.nome;
+    const cardFooter = document.createElement("div");
+    cardFooter.className = "card-footer";
+    const price = document.createElement("span");
+    price.className = "preco";
+    price.textContent = `${p.preco} Kz`;
+    const addButton = document.createElement("button");
+    addButton.className = "btn-add";
+    addButton.type = "button";
+    addButton.textContent = "+";
+    addButton.setAttribute("aria-label", `Adicionar ${p.nome} ao carrinho`);
+    addButton.addEventListener("click", () => {
       addToCart(p);
     });
+    cardFooter.append(price, addButton);
+    cardInfo.append(name, cardFooter);
+    productCard.append(imageContainer, cardInfo);
 
     categoriesSection.appendChild(productCard);
   });
@@ -65,7 +76,7 @@ const filterProducts = (category) => {
 
 document.addEventListener("DOMContentLoaded", async () => {
   try {
-    products = await getProducts();
+    products = (await getProducts()).filter((product) => product.disponivel);
     filterProducts("Todos");
   } catch (erro) {
     console.error("Erro ao carregar produtos:", erro);

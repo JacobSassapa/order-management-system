@@ -1,4 +1,10 @@
-import { products as initialProducts } from "../../shared/js/products.js";
+import { getProducts } from "../../shared/js/products.js";
+import {
+  atualizarProduto,
+  criarProduto,
+  deletarProduto,
+  fetchPedidos,
+} from "../../shared/js/api.js";
 
 const platesGrid = document.querySelector("#platesGrid");
 const addPlateButton = document.querySelector("#addPlateButton");
@@ -36,10 +42,21 @@ const fallbackImage = "../../assets/images/rice-plate.jpg";
 const priceFormatter = new Intl.NumberFormat("de-DE", {
   maximumFractionDigits: 0,
 });
-let plateList = initialProducts.map((product) => ({ ...product }));
+let plateList = [];
 let editingPlateId = null;
-let nextPlateId =
-  Math.max(0, ...plateList.map((product) => Number(product.id) || 0)) + 1;
+
+const isProductReferencedInOrders = async (productId) => {
+  const orders = await fetchPedidos();
+  if (!Array.isArray(orders)) {
+    throw new Error("A resposta da API de pedidos é inválida.");
+  }
+
+  return orders.some((order) =>
+    order.itens?.some(
+      (item) => Number(item.produto?.id) === Number(productId),
+    ),
+  );
+};
 
 const createActionButton = (className, label, icon) => {
   const button = document.createElement("button");
@@ -119,8 +136,34 @@ const createPlateCard = (product) => {
       return;
     }
 
-    plateList = plateList.filter((plate) => plate.id !== product.id);
-    renderPlates();
+    deleteButton.disabled = true;
+    try {
+      await deletarProduto(product.id);
+      plateList = plateList.filter((plate) => plate.id !== product.id);
+      renderPlates();
+    } catch (error) {
+      console.error("Erro ao remover prato:", error);
+      let isReferenced = false;
+      try {
+        isReferenced = await isProductReferencedInOrders(product.id);
+      } catch (referenceError) {
+        console.error(
+          "Erro ao verificar se o prato está associado a pedidos:",
+          referenceError,
+        );
+      }
+
+      await window.Swal.fire({
+        icon: "error",
+        title: isReferenced
+          ? "Prato associado a pedidos"
+          : "Não foi possível remover o prato",
+        text: isReferenced
+          ? "Este prato aparece em pedidos existentes e não pode ser apagado. Edite-o e desative a opção Disponível para o ocultar do menu."
+          : "Verifique a ligação ao servidor e tente novamente.",
+      });
+      deleteButton.disabled = false;
+    }
   });
 
   actions.append(availability, editButton, deleteButton);
@@ -178,30 +221,69 @@ const openEditDialog = (product) => {
 addPlateButton.addEventListener("click", openAddDialog);
 cancelPlateButton.addEventListener("click", () => plateDialog.close());
 plateDialog.addEventListener("close", resetPlateForm);
+addPlateButton.disabled = true;
 
-plateForm.addEventListener("submit", (event) => {
+plateForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
+  const isCreating = editingPlateId === null;
+  const productId = editingPlateId;
+  const existingProduct = plateList.find((plate) => plate.id === productId);
   const product = {
-    id: editingPlateId ?? nextPlateId++,
     nome: plateNameInput.value.trim(),
     descricao: plateDescriptionInput.value.trim(),
     preco: Number(platePriceInput.value),
     categoria: plateCategoryInput.value,
     imagemUrl: plateImageInput.value.trim(),
     disponivel: plateAvailabilityInput.checked,
+    destaque: existingProduct?.destaque ?? false,
   };
 
-  if (editingPlateId === null) {
-    plateList = [...plateList, product];
-  } else {
-    plateList = plateList.map((plate) =>
-      plate.id === editingPlateId ? product : plate,
-    );
-  }
+  savePlateButton.disabled = true;
+  try {
+    const savedProduct = isCreating
+      ? await criarProduto(product)
+      : await atualizarProduto(productId, product);
 
-  renderPlates();
-  plateDialog.close();
+    if (isCreating) {
+      plateList = [...plateList, savedProduct];
+    } else {
+      plateList = plateList.map((plate) =>
+        plate.id === productId ? savedProduct : plate,
+      );
+    }
+
+    renderPlates();
+    plateDialog.close();
+  } catch (error) {
+    console.error("Erro ao guardar prato:", error);
+    await window.Swal.fire({
+      icon: "error",
+      title: "Não foi possível guardar o prato",
+      text: "Verifique os dados e a ligação ao servidor e tente novamente.",
+    });
+  } finally {
+    savePlateButton.disabled = false;
+  }
 });
 
-renderPlates();
+const loadPlates = async () => {
+  platesGrid.textContent = "Carregando pratos...";
+
+  try {
+    const products = await getProducts();
+    if (!Array.isArray(products)) {
+      throw new Error("A resposta da API de produtos é inválida.");
+    }
+
+    plateList = products.map((product) => ({ ...product }));
+    renderPlates();
+  } catch (error) {
+    platesGrid.textContent = "Não foi possível carregar os pratos.";
+    console.error("Erro ao carregar os pratos:", error);
+  } finally {
+    addPlateButton.disabled = false;
+  }
+};
+
+loadPlates();
