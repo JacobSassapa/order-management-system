@@ -127,8 +127,18 @@ const renderOrders = () => {
 
 const openOrderDialog = (order) => {
   const status = getOrderStatus(order) ?? "DESCONHECIDO";
+  const items = Array.isArray(order.itens)
+    ? order.itens
+        .map((item) => {
+          const name = item.produto?.nome ?? item.produtoNome ?? "Produto desconhecido";
+          const quantity = item.quantidade ?? 1;
+          return `${name} — ${quantity}x`;
+        })
+        .join("\n")
+    : "Nenhum item encontrado";
+
   dialogTitle.textContent = `Pedido #PED${order.id}`;
-  dialogDetails.textContent = `Mesa: ${getTableNumber(order)}\nData: ${formatOrderDate(order)}\nTotal: ${formatTotal(order.total)}\nEstado: ${statusLabels[status] ?? status}`;
+  dialogDetails.textContent = `Mesa: ${getTableNumber(order)}\nData: ${formatOrderDate(order)}\nTotal: ${formatTotal(order.total)}\nEstado: ${statusLabels[status] ?? status}\n\nProdutos:\n${items}`;
   orderDialog.showModal();
 };
 

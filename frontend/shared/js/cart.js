@@ -177,7 +177,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   btnCheckout.addEventListener("click", async () => {
     if (cart.length === 0) {
-      window.alert("Adicione produtos ao carrinho antes de finalizar.");
+      window.Swal.fire({
+        icon: "warning",
+        title: "Carrinho vazio",
+        text: "Adicione produtos ao carrinho antes de finalizar.",
+        confirmButtonText: "Entendido",
+      });
       return;
     }
 
