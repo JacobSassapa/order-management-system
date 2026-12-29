@@ -6,21 +6,56 @@
     <title>Candelabros-login</title>
     <link rel="stylesheet" href="../styles/login.css" />
   </head>
-  <body class="">
-    <form action="" class="">
-      <img src="../../assets/images/logo.png" alt="logotipo candelabros" />
-      <h1>Acesso à mesa</h1>
-      <fieldset>
-        <legend>Insira o código da sua mesa pra continuar</legend>
-        <input type="text" name="" id="" placeholder="Código da mesa..." />
-        <button type="submit">
+  <body>
+    <main class="login-page">
+      <form class="login-card" action="">
+        <section class="login-image" aria-label="Ambiente do restaurante">
           <img
-            src="../../assets/icons/user-regular-full.svg"
-            alt="icone aqui"
+            src="../../assets/images/top-view-beef-gratin-broth-sauce-with-herbs-inside-white-plate.jpg"
+            alt="Mesa preparada com prato servido"
           />
-          <p>Entrar</p>
-        </button>
-      </fieldset>
-    </form>
+        </section>
+
+        <section class="login-content">
+          <img
+            class="login-logo"
+            src="../../assets/images/logo-white.png"
+            alt="Candelabros"
+          />
+          <h1>Acesso ao Cliente</h1>
+          <p class="login-description">
+            Digite o código da sua mesa para continuar
+          </p>
+
+          <fieldset>
+            <legend>Código da mesa</legend>
+            <label class="table-code-field" for="table-code">
+              <img
+                src="../../assets/icons/room_service_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24 (1).svg"
+                alt=""
+                aria-hidden="true"
+              />
+              <input
+                type="text"
+                name="table-code"
+                id="table-code"
+                placeholder="Código da Mesa"
+                required
+              />
+            </label>
+            <button type="submit">
+              <img
+                src="../../assets/icons/logout_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
+                alt=""
+                aria-hidden="true"
+              />
+              <span>Entrar</span>
+            </button>
+          </fieldset>
+
+          <small>Se precisar de ajuda, fale com um atendente.</small>
+        </section>
+      </form>
+    </main>
   </body>
 </html>
