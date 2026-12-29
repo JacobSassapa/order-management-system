@@ -22,7 +22,7 @@
     <script type="module" src="../js/customer.js"></script>
     <script src="../../shared/js/header.js" defer></script>
   </head>
-  <body>
+  <body class="customer-session-pending">
     <header>
       <nav>
         <img src="../../assets/images/logo.png" alt="Logo" />
@@ -236,17 +236,6 @@
             <span id="cart-total">1.000 Kz</span>
           </div>
         </div>
-
-        <label class="cart-table-field" for="cart-table-number">
-          Número da mesa
-          <input
-            id="cart-table-number"
-            type="number"
-            min="1"
-            step="1"
-            required
-          />
-        </label>
 
         <button class="btn-checkout">
           <svg

@@ -1,4 +1,4 @@
-import { abrirMesa, criarPedido, fetchMesas } from "./api.js";
+import { criarPedido } from "./api.js";
 
 export let cart = [];
 const cartItems = document.querySelector("#cart-items");
@@ -142,7 +142,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnOpenCart = document.getElementById("btn-open-cart");
   const btnCheckout = document.querySelector(".btn-checkout");
   const btnClearCart = document.querySelector(".btn-clear-cart");
-  const tableNumberInput = document.getElementById("cart-table-number");
 
   const openCart = () => {
     cartSidebar.classList.add("active");
@@ -186,30 +185,14 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const tableNumber = Number(tableNumberInput.value);
+    const tableNumber = Number(localStorage.getItem("mesaAtual"));
     if (!Number.isSafeInteger(tableNumber) || tableNumber < 1) {
-      tableNumberInput.reportValidity();
-      tableNumberInput.focus();
+      window.location.assign("login.html");
       return;
     }
 
     btnCheckout.disabled = true;
     try {
-      const tables = await fetchMesas();
-      const table = tables.find(
-        (item) => Number(item.numero) === tableNumber,
-      );
-      if (!table) {
-        throw new Error(`A mesa ${tableNumber} não está cadastrada.`);
-      }
-
-      const tableStatus = String(table.estado).toUpperCase();
-      if (tableStatus === "LIVRE") {
-        await abrirMesa(tableNumber);
-      } else if (tableStatus !== "OCUPADA") {
-        throw new Error(`A mesa ${tableNumber} não está disponível.`);
-      }
-
       const order = await criarPedido({
         numeroMesa: tableNumber,
         itens: cart.map(({ product, quantity }) => ({

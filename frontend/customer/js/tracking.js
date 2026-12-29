@@ -1,4 +1,8 @@
 import { fetchPedidos } from "../../shared/js/api.js";
+import {
+  showTableVerificationError,
+  verifyCurrentTable,
+} from "./customer-session.js";
 
 const progressBar = document.querySelector(".progress-bar");
 const stages = [...document.querySelectorAll(".timeline li")];
@@ -142,15 +146,36 @@ const loadOrder = async (value) => {
   }
 };
 
-consultButton.addEventListener("click", () => loadOrder(orderInput.value));
-orderInput.addEventListener("keydown", (event) => {
-  if (event.key === "Enter") {
-    loadOrder(orderInput.value);
+const initializeTracking = async () => {
+  let hasCurrentTable;
+  try {
+    hasCurrentTable = await verifyCurrentTable();
+  } catch (error) {
+    console.error("Erro ao verificar a mesa atual:", error);
+    showTableVerificationError();
+    return;
   }
-});
 
-const requestedOrderId = new URLSearchParams(window.location.search).get("pedido");
-if (requestedOrderId) {
-  orderInput.value = requestedOrderId;
-  loadOrder(requestedOrderId);
-}
+  if (!hasCurrentTable) {
+    window.location.replace("login.html");
+    return;
+  }
+
+  document.body.classList.remove("customer-session-pending");
+  consultButton.addEventListener("click", () => loadOrder(orderInput.value));
+  orderInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      loadOrder(orderInput.value);
+    }
+  });
+
+  const requestedOrderId = new URLSearchParams(window.location.search).get(
+    "pedido",
+  );
+  if (requestedOrderId) {
+    orderInput.value = requestedOrderId;
+    loadOrder(requestedOrderId);
+  }
+};
+
+initializeTracking();

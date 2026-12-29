@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Candelabros-login</title>
     <link rel="stylesheet" href="../styles/login.css" />
+    <script type="module" src="../js/login.js"></script>
   </head>
   <body>
     <main class="login-page">
-      <form class="login-card" action="">
+      <form class="login-card">
         <section class="login-image" aria-label="Ambiente do restaurante">
           <img
             src="../../assets/images/top-view-beef-gratin-broth-sauce-with-herbs-inside-white-plate.jpg"
@@ -39,7 +40,8 @@
                 type="text"
                 name="table-code"
                 id="table-code"
-                placeholder="Código da Mesa"
+                placeholder="Ex.: #23421L ou 1"
+                autocomplete="off"
                 required
               />
             </label>
@@ -53,6 +55,13 @@
             </button>
           </fieldset>
 
+          <p
+            id="login-message"
+            class="login-message"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
           <small>Se precisar de ajuda, fale com um atendente.</small>
         </section>
       </form>

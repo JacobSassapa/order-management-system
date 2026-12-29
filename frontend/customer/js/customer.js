@@ -1,8 +1,13 @@
 import { getProducts } from "../../shared/js/products.js";
 import { addToCart } from "../../shared/js/cart.js";
+import {
+  showTableVerificationError,
+  verifyCurrentTable,
+} from "./customer-session.js";
 
 const categoriesSection = document.querySelector("#categories");
 const bntFilters = document.querySelectorAll(".btnfilter");
+let hasCurrentTable = false;
 
 let products = [];
 
@@ -75,6 +80,21 @@ const filterProducts = (category) => {
 };
 
 document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    hasCurrentTable = await verifyCurrentTable();
+  } catch (error) {
+    console.error("Erro ao verificar a mesa atual:", error);
+    showTableVerificationError();
+    return;
+  }
+
+  if (!hasCurrentTable) {
+    window.location.replace("login.html");
+    return;
+  }
+
+  document.body.classList.remove("customer-session-pending");
+
   try {
     products = (await getProducts()).filter((product) => product.disponivel);
     filterProducts("Todos");
