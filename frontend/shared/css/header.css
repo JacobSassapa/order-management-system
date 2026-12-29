@@ -31,7 +31,6 @@ header {
       li:first-child a {
         display: flex;
         align-items: center;
-
         background-color: var(--primary);
         color: var(--bg-white);
         border: none;
