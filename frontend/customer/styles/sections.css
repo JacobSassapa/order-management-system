@@ -319,6 +319,27 @@
     .btn-add:hover {
       background-color: var(--primary-active);
     }
+
+    .btn-details {
+      align-self: flex-start;
+      padding: 4px 0;
+      border: 0;
+      color: var(--primary);
+      background: transparent;
+      cursor: pointer;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+
+      &:hover {
+        color: var(--primary-active);
+        text-decoration: underline;
+      }
+
+      @media (max-width: 768px) {
+        font-size: 11px;
+      }
+    }
   }
 
   .product-card:hover {

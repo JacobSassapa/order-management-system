@@ -5,8 +5,10 @@ import {
   deletarProduto,
   fetchPedidos,
 } from "../../shared/js/api.js";
+import { showProductDetails } from "../../shared/js/product-details.js";
 
 const platesGrid = document.querySelector("#platesGrid");
+const plateSearchInput = document.querySelector("#plateSearch");
 const addPlateButton = document.querySelector("#addPlateButton");
 const plateDialog = document.querySelector("#plateDialog");
 const plateForm = document.querySelector("#plateForm");
@@ -22,6 +24,7 @@ const plateAvailabilityInput = document.querySelector("#plateAvailability");
 
 if (
   !platesGrid ||
+  !(plateSearchInput instanceof HTMLInputElement) ||
   !addPlateButton ||
   !(plateDialog instanceof HTMLDialogElement) ||
   !(plateForm instanceof HTMLFormElement) ||
@@ -107,6 +110,12 @@ const createPlateCard = (product) => {
     availability.classList.add("is-unavailable");
   }
 
+  const detailsButton = document.createElement("button");
+  detailsButton.className = "plate-details-button";
+  detailsButton.type = "button";
+  detailsButton.textContent = "Ver detalhes";
+  detailsButton.addEventListener("click", () => showProductDetails(product));
+
   const editButton = createActionButton(
     "edit-plate-button",
     `Editar ${product.nome}`,
@@ -168,7 +177,7 @@ const createPlateCard = (product) => {
 
   actions.append(availability, editButton, deleteButton);
   footer.append(price, actions);
-  content.append(name, footer);
+  content.append(name, footer, detailsButton);
   card.append(image, content);
 
   return card;
@@ -185,7 +194,24 @@ const renderPlates = () => {
     return;
   }
 
-  plateList.forEach((product) => {
+  const searchTerm = plateSearchInput.value.trim().toLocaleLowerCase("pt");
+  const filteredPlates = plateList.filter((product) =>
+    [product.nome, product.descricao, product.categoria].some((value) =>
+      String(value ?? "")
+        .toLocaleLowerCase("pt")
+        .includes(searchTerm),
+    ),
+  );
+
+  if (filteredPlates.length === 0) {
+    const emptyState = document.createElement("p");
+    emptyState.className = "plates-empty-state";
+    emptyState.textContent = "Nenhum prato encontrado.";
+    platesGrid.append(emptyState);
+    return;
+  }
+
+  filteredPlates.forEach((product) => {
     platesGrid.append(createPlateCard(product));
   });
 };
@@ -219,6 +245,7 @@ const openEditDialog = (product) => {
 };
 
 addPlateButton.addEventListener("click", openAddDialog);
+plateSearchInput.addEventListener("input", renderPlates);
 cancelPlateButton.addEventListener("click", () => plateDialog.close());
 plateDialog.addEventListener("close", resetPlateForm);
 addPlateButton.disabled = true;

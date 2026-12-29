@@ -1,5 +1,6 @@
 import { getProducts } from "../../shared/js/products.js";
 import { addToCart } from "../../shared/js/cart.js";
+import { showProductDetails } from "../../shared/js/product-details.js";
 import {
   showTableVerificationError,
   verifyCurrentTable,
@@ -61,8 +62,14 @@ const renderProducts = (products) => {
     addButton.addEventListener("click", () => {
       addToCart(p);
     });
+    const detailsButton = document.createElement("button");
+    detailsButton.className = "btn-details";
+    detailsButton.type = "button";
+    detailsButton.textContent = "Ver detalhes";
+    detailsButton.addEventListener("click", () => showProductDetails(p));
+
     cardFooter.append(price, addButton);
-    cardInfo.append(name, cardFooter);
+    cardInfo.append(name, cardFooter, detailsButton);
     productCard.append(imageContainer, cardInfo);
 
     categoriesSection.appendChild(productCard);

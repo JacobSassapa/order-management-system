@@ -98,10 +98,29 @@
                 <img src="../../assets/icons/utensils-solid-full.svg" alt="" />
                 Pratos
               </h2>
-              <button id="addPlateButton" class="add-plate-button" type="button">
-                <span aria-hidden="true">+</span>
-                Adicionar Prato
-              </button>
+              <div class="plates-header-actions">
+                <label class="search-field" for="plateSearch">
+                  <img
+                    src="../../assets/icons/magnifying-glass-solid-full.svg"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="plateSearch"
+                    type="search"
+                    placeholder="Pesquisar pratos..."
+                    autocomplete="off"
+                  />
+                </label>
+                <button
+                  id="addPlateButton"
+                  class="add-plate-button"
+                  type="button"
+                >
+                  <span aria-hidden="true">+</span>
+                  Adicionar Prato
+                </button>
+              </div>
             </header>
             <div id="platesGrid" class="plates-grid"></div>
           </section>
