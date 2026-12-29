@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Candelabros - Acesso Administrativo</title>
+    <link rel="stylesheet" href="../style/login.css" />
+  </head>
+  <body>
+    <main class="admin-login-page">
+      <form class="admin-login-card">
+        <section class="admin-login-image" aria-label="Ambiente do restaurante">
+          <img
+            src="../../assets/images/hero.jpg"
+            alt="Pratos servidos em uma mesa do restaurante"
+          />
+        </section>
+
+        <section class="admin-login-content">
+          <img
+            class="admin-login-logo"
+            src="../../assets/images/logo-white.png"
+            alt="Candelabros"
+          />
+          <h1>Acesso <span>Administrativo</span></h1>
+          <p class="admin-login-description">
+            Entre com suas credenciais para continuar.
+          </p>
+
+          <fieldset>
+            <legend>Credenciais administrativas</legend>
+            <label class="admin-login-field" for="admin-email">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm9 7 9-5H3l9 5Zm0 2L3 9v8h18V9l-9 5Z"
+                />
+              </svg>
+              <input
+                id="admin-email"
+                name="email"
+                type="email"
+                placeholder="E-mail"
+                autocomplete="username"
+                required
+              />
+            </label>
+
+            <label class="admin-login-field" for="admin-password">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M17 8h-1V6a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2ZM10 6a2 2 0 0 1 4 0v2h-4V6Zm2 11a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"
+                />
+              </svg>
+              <input
+                id="admin-password"
+                name="password"
+                type="password"
+                placeholder="Senha"
+                autocomplete="current-password"
+                required
+              />
+              <svg class="password-visibility" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 5c-5.5 0-9.5 5.2-10.5 7 1 1.8 5 7 10.5 7s9.5-5.2 10.5-7C21.5 10.2 17.5 5 12 5Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"
+                />
+              </svg>
+            </label>
+          </fieldset>
+
+          <div class="admin-login-options">
+            <label class="remember-admin">
+              <input type="checkbox" name="remember-me" />
+              <span>Lembrar-me</span>
+            </label>
+            <button class="forgot-password" type="button">
+              Esqueceu a senha?
+            </button>
+          </div>
+
+          <button class="admin-login-submit" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M10 17v-2h4V9h-4V7l-5 5 5 5Zm9-14H5a2 2 0 0 0-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"
+              />
+            </svg>
+            Entrar
+          </button>
+        </section>
+      </form>
+    </main>
+  </body>
+</html>

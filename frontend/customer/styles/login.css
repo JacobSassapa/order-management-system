@@ -98,6 +98,10 @@ body {
     color: var(--bg-white);
     font-size: 20px;
     line-height: 1.2;
+
+    span {
+      color: var(--accent);
+    }
   }
 
   fieldset {
