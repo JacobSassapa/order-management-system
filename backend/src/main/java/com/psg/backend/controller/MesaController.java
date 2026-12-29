@@ -34,4 +34,10 @@ public class MesaController {
         Mesa mesa = mesaService.abrirMesa(numero);
         return ResponseEntity.ok(mesa);
     }
+
+
+    @PostMapping("/{numero}/fechar")
+    public ResponseEntity<Mesa> fecharMesa(@PathVariable Integer numero) {
+        return ResponseEntity.ok(mesaService.fecharMesa(numero));
+    }
 }

@@ -3,7 +3,7 @@ package com.psg.backend.service;
 import com.psg.backend.model.*;
 import com.psg.backend.repository.PedidoRepository;
 import org.springframework.stereotype.Service;
-
+import com.psg.backend.estrutura.HistoricoPilha;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -12,6 +12,7 @@ import java.util.List;
 @Service
 public class PedidoService {
 
+    private final HistoricoPilha<Pedido> historicoPilha = new HistoricoPilha<>();
     private final PedidoRepository pedidoRepository;
     private final MesaService mesaService;
     private final ProdutoService produtoService;
@@ -71,5 +72,41 @@ public class PedidoService {
 
     public List<Pedido> listarTodos() {
         return pedidoRepository.findAll();
+    }
+
+
+    //Novo
+
+
+    // Buscar por ID
+    public Pedido buscarPorId(Long id) {
+        return pedidoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Pedido não encontrado com id: " + id));
+    }
+
+    // Atualizar estado (usado pelo PATCH/PUT)
+    public Pedido atualizarEstado(Long id, EstadoPedido novoEstado) {
+        Pedido pedido = buscarPorId(id);
+
+        EstadoPedido anterior = pedido.getEstado();
+        boolean jaFinalizado = anterior == EstadoPedido.ENTREGUE
+                || anterior == EstadoPedido.CANCELADO;
+
+        pedido.setEstado(novoEstado);
+        Pedido salvo = pedidoRepository.save(pedido);
+
+        boolean agoraFinalizado = novoEstado == EstadoPedido.ENTREGUE
+                || novoEstado == EstadoPedido.CANCELADO;
+
+        if (!jaFinalizado && agoraFinalizado) {
+            historicoPilha.push(salvo);
+        }
+
+        return salvo;
+    }
+
+    // Histórico (topo → base)
+    public List<Pedido> listarHistorico() {
+        return historicoPilha.listarTopoParaBase();
     }
 }
