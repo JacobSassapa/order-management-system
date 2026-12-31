@@ -25,23 +25,26 @@
   <body>
     <header>
       <nav>
-        <img src="../../assets/images/logo.png" alt="Logo" />
+        <a href="index.html" aria-label="Voltar à página inicial">
+          <img src="../../assets/images/logo.png" alt="Candelabros" />
+        </a>
         <ul>
           <li>
             <a href="tracking.html">
               <img
-                src="../../assets/icons/whatsapp-brands-solid-full.svg"
+                src="../../assets/icons/shopping_cart_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
                 alt=""
               />
               <p>Pedidos</p>
             </a>
           </li>
           <li>
-            <button id="btn-open-cart">
+            <button id="btn-open-cart" type="button" aria-label="Abrir carrinho">
               <img
                 src="../../assets/icons/cart-plus-solid-full.svg"
-                alt="Icone do Carrinho"
+                alt=""
               />
+              <span id="cart-count" class="cart-count" aria-live="polite">0</span>
             </button>
           </li>
           <li>
@@ -63,18 +66,18 @@
       <nav id="navMobile" aria-label="Navegação móvel" hidden>
         <ul>
           <li>
-            <a href="#">
+            <a href="index.html">
               <img
-                src="../../assets/icons/cart-arrow-down-solid-full.svg"
+                src="../../assets/icons/restaurant_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
                 alt=""
               />
               Home
             </a>
           </li>
           <li>
-            <a href="../pages/tracking.html">
+            <a href="tracking.html">
               <img
-                src="../../assets/icons/cart-arrow-down-solid-full.svg"
+                src="../../assets/icons/shopping_cart_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
                 alt=""
               />
               Pedidos
@@ -97,7 +100,7 @@
       <section id="hero">
         <h1>Venha provar o que é bom!!</h1>
         <div>
-          <input type="text" placeholder="Pesquisar pratos..." />
+          <input type="text" placeholder="Pesquisar pratos..." autocomplete="off" />
         </div>
       </section>
       <section id="filterSection" class="container">
@@ -296,6 +299,7 @@
         </button>
       </div>
     </aside>
+<<<<<<< HEAD
     
     <footer class="">
       <div class="container">
@@ -340,5 +344,8 @@
         </div>
       </div>
     </footer>
+=======
+    <div id="customerFooter"></div>
+>>>>>>> e8f0f3398f0c72cddebafa58a7742a3f65a4b97b
   </body>
 </html>

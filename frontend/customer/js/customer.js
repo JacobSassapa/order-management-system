@@ -1,5 +1,15 @@
 import { getProducts } from "../../shared/js/products.js";
 import { addToCart } from "../../shared/js/cart.js";
+<<<<<<< HEAD
+=======
+import { showProductDetails } from "../../shared/js/product-details.js";
+import { mountCustomerFooter } from "../../shared/js/customer-footer.js";
+import {
+  showTableVerificationError,
+  startCurrentTableSessionCheck,
+  verifyCurrentTable,
+} from "./customer-session.js";
+>>>>>>> e8f0f3398f0c72cddebafa58a7742a3f65a4b97b
 
 const categoriesSection = document.querySelector("#categories");
 const bntFilters = document.querySelectorAll(".btnfilter");
@@ -75,7 +85,27 @@ const filterProducts = (category) => {
 };
 
 document.addEventListener("DOMContentLoaded", async () => {
+  mountCustomerFooter();
   try {
+<<<<<<< HEAD
+=======
+    hasCurrentTable = await verifyCurrentTable();
+  } catch (error) {
+    console.error("Erro ao verificar a mesa atual:", error);
+    showTableVerificationError();
+    return;
+  }
+
+  if (!hasCurrentTable) {
+    window.location.replace("login.html");
+    return;
+  }
+
+  document.body.classList.remove("customer-session-pending");
+  startCurrentTableSessionCheck();
+
+  try {
+>>>>>>> e8f0f3398f0c72cddebafa58a7742a3f65a4b97b
     products = (await getProducts()).filter((product) => product.disponivel);
     filterProducts("Todos");
   } catch (erro) {

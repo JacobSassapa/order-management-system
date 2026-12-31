@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Candelabros - Admin</title>
     <link rel="stylesheet" href="../style/orders.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script type="module" src="../js/orders.js"></script>
   </head>
   <body>
@@ -73,9 +74,8 @@
       <main class="">
         <nav class="container">
           <ul>
-            <li>Painel administrativo</li>
             <li>
-              <button>admin</button>
+              <button type="button" data-admin-account>admin</button>
             </li>
           </ul>
         </nav>
@@ -153,9 +153,19 @@
           </section>
 
           <dialog class="order-dialog" id="orderDialog">
-            <form id="orderForm">
+            <form id="orderForm" autocomplete="off">
               <h2 id="orderDialogTitle"></h2>
-              <p id="orderDialogDetails"></p>
+              <div id="orderDialogDetails" class="dialog-details"></div>
+              <div class="dialog-status-field">
+                <label for="orderStatus">Estado do pedido</label>
+                <select id="orderStatus">
+                  <option value="ABERTO">Pendente</option>
+                  <option value="EM_PREPARO">Em Preparação</option>
+                  <option value="PRONTO">Em Entrega</option>
+                  <option value="ENTREGUE">Entregue</option>
+                  <option value="CANCELADO">Cancelado</option>
+                </select>
+              </div>
               <div class="dialog-actions">
                 <button
                   class="button-secondary"

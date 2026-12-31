@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap"rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="../styles/tracking.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script type="module" src="../js/tracking.js"></script>
     <script src="../../shared/js/header.js" defer></script>
   </head>
@@ -16,24 +17,27 @@
   <body>
     <header>
       <nav>
-        <img src="../../assets/images/logo.png" alt="Logo" />
+        <a href="index.html" aria-label="Voltar à página inicial">
+          <img src="../../assets/images/logo.png" alt="Candelabros" />
+        </a>
         <ul>
           <li>
             <a href="index.html">
               <img
-                src="../../assets/icons/whatsapp-brands-solid-full.svg"
+                src="../../assets/icons/restaurant_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
                 alt=""
               />
               <p>Home</p>
             </a>
           </li>
           <li>
-            <a href="index.html" aria-label="Fazer novo pedido">
+            <button id="btn-open-cart" type="button" aria-label="Abrir carrinho">
               <img
                 src="../../assets/icons/cart-plus-solid-full.svg"
                 alt=""
               />
-            </a>
+              <span id="cart-count" class="cart-count" aria-live="polite">0</span>
+            </button>
           </li>
           <li>
             <button
@@ -54,18 +58,18 @@
       <nav id="navMobile" aria-label="Navegação móvel" hidden>
         <ul>
           <li>
-            <a href="#">
+            <a href="index.html">
               <img
-                src="../../assets/icons/cart-arrow-down-solid-full.svg"
+                src="../../assets/icons/restaurant_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
                 alt=""
               />
               Home
             </a>
           </li>
           <li>
-            <a href="../pages/tracking.html">
+            <a href="tracking.html">
               <img
-                src="../../assets/icons/cart-arrow-down-solid-full.svg"
+                src="../../assets/icons/shopping_cart_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
                 alt=""
               />
               Pedidos
@@ -105,7 +109,7 @@
       </section>
 
       <section class="sec2">
-        <input id="orderSearchInput" type="text" placeholder="Ex: 123456789" />
+        <input id="orderSearchInput" type="text" placeholder="Ex: 123456789" autocomplete="off" />
         <button id="btnConsult" class="btnConsult" type="button">
           <img src="../../assets/images/procurar.png" alt="lupa" />
           Consultar
@@ -155,6 +159,9 @@
           >
             Introduza o código do pedido para consultar o estado.
           </p>
+          <button id="btnCancelOrder" class="btn-cancel-order" type="button" hidden>
+            Cancelar pedido
+          </button>
         </section>
 
         <!-- LADO DIREITO: ETAPAS DO PEDIDO -->
@@ -209,6 +216,7 @@
       </section>
     </div>
 
+<<<<<<< HEAD
     <footer class="">
       <div class="container">
         <div>
@@ -253,5 +261,29 @@
       </div>
     </footer>
 
+=======
+    <div id="cart-overlay" class="cart-overlay"></div>
+    <aside id="cart-sidebar" class="cart-sidebar">
+      <div class="cart-header">
+        <div class="cart-title">
+          <img src="../../assets/icons/cart-icon.svg" alt="" class="cart-icon" />
+          <h2>Meu Carrinho</h2>
+        </div>
+        <button id="btn-close-cart" class="btn-close" type="button" aria-label="Fechar carrinho">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-footer">
+        <div class="cart-summary">
+          <h3>Resumo do Pedido</h3>
+          <div class="summary-total"><span>Total</span><span id="cart-total">0 Kz</span></div>
+        </div>
+        <button class="btn-checkout" type="button">Finalizar Pedido</button>
+        <button class="btn-clear-cart" type="button">Limpar Carrinho</button>
+        <button class="btn-continue" id="btn-continue-shopping" type="button">Continuar a navegar</button>
+      </div>
+    </aside>
+
+    <div id="customerFooter"></div>
+>>>>>>> e8f0f3398f0c72cddebafa58a7742a3f65a4b97b
   </body>
 </html>

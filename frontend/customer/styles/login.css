@@ -74,9 +74,89 @@ form {
     }
   }
 
+<<<<<<< HEAD
   @media (max-width: 768px) {
     & {
       width: 380px;
+=======
+  small {
+    margin-top: 16px;
+    color: var(--bg-beige);
+    font-size: 10px;
+  }
+
+  @media (max-width: 680px) {
+    min-height: 62dvh;
+    justify-content: flex-start;
+    padding: 38px 24px 24px;
+  }
+
+  @media (max-width: 380px) {
+    min-height: 66dvh;
+    justify-content: flex-start;
+    padding: 34px 18px 20px;
+  }
+}
+
+.login-logo {
+  width: 190px;
+  height: 74px;
+  margin-bottom: 12px;
+  object-fit: contain;
+
+  @media (max-width: 680px) {
+    width: 160px;
+    height: 58px;
+  }
+}
+
+.login-description {
+  margin-bottom: 22px;
+  color: var(--bg-beige);
+  font-size: 12px;
+}
+
+.login-message {
+  margin-top: 12px;
+  color: #ffd1c9;
+  font-size: 12px;
+}
+
+.table-code-field {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 15px;
+  border: 1px solid rgba(254, 245, 233, 0.22);
+  border-radius: 9px;
+  background: rgba(254, 245, 233, 0.10);
+
+  img {
+    width: 22px;
+    flex: 0 0 22px;
+  }
+
+  input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--bg-white);
+    font: inherit;
+
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus,
+    &:-webkit-autofill:active {
+      -webkit-text-fill-color: var(--bg-white);
+      caret-color: var(--bg-white);
+      box-shadow: 0 0 0 1000px var(--primary-dark) inset;
+    }
+
+    &::placeholder {
+      color: var(--bg-beige);
+>>>>>>> e8f0f3398f0c72cddebafa58a7742a3f65a4b97b
     }
   }
 

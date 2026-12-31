@@ -1,4 +1,11 @@
-import { fetchPedidos } from "../../shared/js/api.js";
+import { requireAdminAuth } from "../../shared/js/admin-auth.js";
+import {
+  atualizarStatusPedido,
+  fetchPedidoPorId,
+  fetchPedidos,
+} from "../../shared/js/api.js";
+
+requireAdminAuth();
 
 const statusLabels = {
   ABERTO: "Pendente",
@@ -17,6 +24,8 @@ const pagination = document.querySelector("#ordersPagination");
 const orderDialog = document.querySelector("#orderDialog");
 const dialogTitle = document.querySelector("#orderDialogTitle");
 const dialogDetails = document.querySelector("#orderDialogDetails");
+const dialogStatus = document.querySelector("#orderStatus");
+let dialogOrderId = null;
 let currentPage = 1;
 let orders = [];
 
@@ -137,8 +146,31 @@ const openOrderDialog = (order) => {
         .join("\n")
     : "Nenhum item encontrado";
 
+  dialogOrderId = order.id;
   dialogTitle.textContent = `Pedido #PED${order.id}`;
-  dialogDetails.textContent = `Mesa: ${getTableNumber(order)}\nData: ${formatOrderDate(order)}\nTotal: ${formatTotal(order.total)}\nEstado: ${statusLabels[status] ?? status}\n\nProdutos:\n${items}`;
+  dialogDetails.replaceChildren();
+
+  const summary = document.createElement("dl");
+  summary.className = "dialog-summary";
+  [["Mesa", getTableNumber(order)], ["Data", formatOrderDate(order)], ["Total", formatTotal(order.total)]].forEach(([label, value]) => {
+    const term = document.createElement("dt");
+    const description = document.createElement("dd");
+    term.textContent = label;
+    description.textContent = value;
+    summary.append(term, description);
+  });
+
+  const productsTitle = document.createElement("h3");
+  productsTitle.className = "dialog-products-title";
+  productsTitle.textContent = "Produtos";
+
+  const products = document.createElement("p");
+  products.className = "dialog-products";
+  products.textContent = items;
+
+  dialogDetails.append(summary, productsTitle, products);
+  dialogStatus.value = status === "DESCONHECIDO" ? "ABERTO" : status;
+  dialogStatus.disabled = status === "ENTREGUE" || status === "CANCELADO";
   orderDialog.showModal();
 };
 
@@ -160,19 +192,82 @@ pagination.addEventListener("click", (event) => {
   renderOrders();
 });
 
-tableBody.addEventListener("click", (event) => {
+tableBody.addEventListener("click", async (event) => {
   const button = event.target.closest("button[data-action]");
   if (!button) return;
 
-  const order = orders.find((item) => item.id === Number(button.dataset.id));
-  if (!order) return;
-
   if (button.dataset.action === "details") {
-    openOrderDialog(order);
+    button.disabled = true;
+    try {
+      const order = await fetchPedidoPorId(button.dataset.id);
+      openOrderDialog(order);
+    } catch (error) {
+      console.error("Erro ao carregar detalhes do pedido:", error);
+    } finally {
+      button.disabled = false;
+    }
+  }
+});
+
+dialogStatus.addEventListener("change", async () => {
+  if (dialogOrderId === null) return;
+
+  const previousStatus = getOrderStatus(
+    orders.find((order) => order.id === dialogOrderId) ?? {},
+  );
+  const requestedStatus = dialogStatus.value;
+
+  if (requestedStatus === "ENTREGUE" || requestedStatus === "CANCELADO") {
+    orderDialog.close();
+
+    const result = await window.Swal.fire({
+      icon: "warning",
+      title: requestedStatus === "ENTREGUE"
+        ? "Marcar pedido como entregue?"
+        : "Cancelar pedido?",
+      text: "Depois de confirmar, o estado não poderá ser alterado.",
+      showCancelButton: true,
+      confirmButtonText: requestedStatus === "ENTREGUE" ? "Marcar entregue" : "Cancelar pedido",
+      cancelButtonText: "Voltar",
+      confirmButtonColor: "#713412",
+      reverseButtons: true,
+    });
+
+    if (!result.isConfirmed) {
+      dialogStatus.value = previousStatus ?? "ABERTO";
+      dialogStatus.disabled = previousStatus === "ENTREGUE" || previousStatus === "CANCELADO";
+      orderDialog.showModal();
+      return;
+    }
+  }
+
+  dialogStatus.disabled = true;
+  try {
+    const updatedOrder = await atualizarStatusPedido(
+      dialogOrderId,
+      dialogStatus.value,
+    );
+    orders = orders.map((order) =>
+      order.id === dialogOrderId ? updatedOrder : order,
+    );
+    renderOrders();
+  } catch (error) {
+    console.error("Erro ao atualizar estado do pedido:", error);
+    dialogStatus.value = previousStatus ?? "ABERTO";
+    if (!orderDialog.open) {
+      orderDialog.showModal();
+    }
+  } finally {
+    const currentStatus = getOrderStatus(
+      orders.find((order) => order.id === dialogOrderId) ?? {},
+    );
+    dialogStatus.disabled = currentStatus === "ENTREGUE" || currentStatus === "CANCELADO";
   }
 });
 
 document.querySelector("#closeOrderDialog").addEventListener("click", () => {
+  dialogOrderId = null;
+  dialogStatus.disabled = false;
   orderDialog.close();
 });
 

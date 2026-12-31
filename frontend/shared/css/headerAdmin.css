@@ -56,7 +56,69 @@ main {
     height: 50px;
     ul {
       display: flex;
-      justify-content: space-between;
+      align-items: center;
+      justify-content: flex-end;
+      width: 100%;
+    }
+
+    .admin-page-title {
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .admin-account-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      padding: 6px 8px 6px 10px;
+      border: 1px solid #e6d2bd;
+      border-radius: 8px;
+      color: var(--primary-dark);
+      background: #fffaf4;
+      cursor: pointer;
+      font: inherit;
+
+      &:hover {
+        border-color: var(--primary);
+        background: #fff;
+      }
+
+      &:focus-visible {
+        outline: 3px solid var(--accent-low);
+        outline-offset: 2px;
+      }
+
+      img {
+        width: 18px;
+        height: 18px;
+        filter: brightness(0) saturate(100%) invert(18%) sepia(30%) saturate(1837%) hue-rotate(348deg) brightness(92%) contrast(94%);
+      }
+    }
+
+    .admin-account-name {
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .admin-logout-label {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .admin-account-name {
+        display: none;
+      }
+
+      .admin-account-button {
+        width: 34px;
+        min-height: 34px;
+        justify-content: center;
+        padding: 6px;
+      }
     }
   }
 

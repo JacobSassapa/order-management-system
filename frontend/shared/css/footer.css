@@ -1,38 +1,103 @@
-footer {
-  background-color: var(--primary);
+footer.customer-footer {
+  width: 100%;
   margin-top: 50px;
-  padding-block: 20px;
-  color: #ffffff;
+  padding: 14px 24px;
+  color: var(--bg-white);
+  background: var(--primary);
+}
+
+.customer-footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1200px, 100%);
+  min-height: 42px;
+  margin: 0 auto;
+  gap: 24px;
+}
+
+.customer-footer-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.customer-footer-icon {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.customer-footer-content h2 {
+  margin: 0 0 2px;
+  font-size: 12px;
+}
+
+.customer-footer-content p {
+  margin: 0;
+  font-size: 11px;
+  opacity: 0.82;
+}
+
+.customer-footer-brand {
   text-align: center;
+}
 
+.customer-footer-brand strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: "Lobster", cursive;
+  font-size: 20px;
+}
 
-  .container {
-    :nth-child(1) {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-    }
+.customer-footer-social {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.customer-footer-social h2 {
+  margin: 0 4px 0 0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.customer-footer-social a {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.customer-footer-social img {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 640px) {
+  footer.customer-footer {
+    padding: 24px 16px;
   }
 
-  & > div {
-    display: flex;
-    justify-content: space-around;
-  }
-  ul {
-    display: flex;
-    gap: 10px;
-    margin-top: 10px;
+  .customer-footer-content {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
   }
 
-  img {
-    width: 30px;
-  }
-
-  h4 {
-    font-size: 15px;
-  }
-  p {
-    font-size: 10px;
+  .customer-footer-info,
+  .customer-footer-social {
+    justify-content: center;
   }
 }
