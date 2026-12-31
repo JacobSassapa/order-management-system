@@ -1,4 +1,10 @@
-import { fetchPedidos } from "../../shared/js/api.js";
+import { requireAdminAuth } from "../../shared/js/admin-auth.js";
+import {
+  fetchHistoricoPedidos,
+  fetchPedidoPorId,
+} from "../../shared/js/api.js";
+
+requireAdminAuth();
 
 const pageSize = 6;
 const historyBody = document.querySelector("#historyTableBody");
@@ -211,7 +217,7 @@ const loadOrders = async () => {
   historyBody.append(loadingRow);
 
   try {
-    historyOrders = await fetchPedidos();
+    historyOrders = await fetchHistoricoPedidos();
     if (!Array.isArray(historyOrders)) {
       throw new Error("A resposta da API de pedidos é inválida.");
     }
@@ -259,14 +265,19 @@ historyPagination.addEventListener("click", (event) => {
   renderOrders();
 });
 
-historyBody.addEventListener("click", (event) => {
+historyBody.addEventListener("click", async (event) => {
   const button = event.target.closest("button[data-order-id]");
   if (!button) return;
 
-  const order = historyOrders.find(
-    (item) => String(item.id) === button.dataset.orderId,
-  );
-  if (order) openOrderDetails(order);
+  button.disabled = true;
+  try {
+    const order = await fetchPedidoPorId(button.dataset.orderId);
+    openOrderDetails(order);
+  } catch (error) {
+    console.error("Erro ao carregar detalhes do pedido:", error);
+  } finally {
+    button.disabled = false;
+  }
 });
 
 refreshButton.addEventListener("click", loadOrders);

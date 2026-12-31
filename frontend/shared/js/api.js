@@ -70,6 +70,14 @@ export async function abrirMesa(numero) {
   return await res.json();
 }
 
+export async function fecharMesa(numero) {
+  const res = await fetch(`${API_URL}/mesas/${numero}/fechar`, {
+    method: "POST",
+  });
+  if (!res.ok) throw new Error(`Erro HTTP: ${res.status}`);
+  return await res.json();
+}
+
 // ==========================================
 // PEDIDOS
 // ==========================================
@@ -79,11 +87,46 @@ export async function fetchPedidos() {
   return await res.json();
 }
 
+export async function fetchPedidoPorId(id) {
+  const res = await fetch(`${API_URL}/pedidos/${id}`);
+  if (!res.ok) throw new Error(`Erro HTTP: ${res.status}`);
+  return await res.json();
+}
+
 export async function criarPedido(pedido) {
   const res = await fetch(`${API_URL}/pedidos`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(pedido),
+  });
+  if (!res.ok) throw new Error(`Erro HTTP: ${res.status}`);
+  return await res.json();
+}
+
+export async function atualizarStatusPedido(id, estado) {
+  const res = await fetch(`${API_URL}/pedidos/${id}/status`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ estado }),
+  });
+  if (!res.ok) throw new Error(`Erro HTTP: ${res.status}`);
+  return await res.json();
+}
+
+export async function fetchHistoricoPedidos() {
+  const res = await fetch(`${API_URL}/pedidos/historico`);
+  if (!res.ok) throw new Error(`Erro HTTP: ${res.status}`);
+  return await res.json();
+}
+
+// ==========================================
+// AUTH
+// ==========================================
+export async function loginAdmin(email, senha) {
+  const res = await fetch(`${API_URL}/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, senha }),
   });
   if (!res.ok) throw new Error(`Erro HTTP: ${res.status}`);
   return await res.json();

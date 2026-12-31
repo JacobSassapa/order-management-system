@@ -4,10 +4,19 @@ export let cart = [];
 const cartItems = document.querySelector("#cart-items");
 const cartTotal = document.querySelector("#cart-total");
 
+const updateCartCount = () => {
+  const count = cart.reduce((total, item) => total + item.quantity, 0);
+  document.querySelectorAll("#cart-count").forEach((counter) => {
+    counter.textContent = String(count);
+    counter.hidden = count === 0;
+  });
+};
+
 const formatPrice = (price) =>
   `${new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 2 }).format(price)} Kz`;
 
 const renderCart = () => {
+  updateCartCount();
   cartItems.replaceChildren();
   const total = cart.reduce(
     (sum, { product, quantity }) => sum + Number(product.preco) * quantity,
@@ -142,6 +151,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnOpenCart = document.getElementById("btn-open-cart");
   const btnCheckout = document.querySelector(".btn-checkout");
   const btnClearCart = document.querySelector(".btn-clear-cart");
+
+  updateCartCount();
 
   const openCart = () => {
     cartSidebar.classList.add("active");

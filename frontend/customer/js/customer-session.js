@@ -12,14 +12,39 @@ export const verifyCurrentTable = async () => {
     throw new Error("A resposta da API de mesas é inválida.");
   }
 
-  const tableExists = tables.some(
+  const currentTable = tables.find(
     (table) => Number(table.numero) === tableNumber,
   );
-  if (!tableExists) {
+  const isTableOccupied =
+    currentTable &&
+    String(currentTable.estado).toLocaleUpperCase("pt") === "OCUPADA";
+
+  if (!isTableOccupied) {
     localStorage.removeItem("mesaAtual");
   }
 
-  return tableExists;
+  return isTableOccupied;
+};
+
+let tableSessionCheckStarted = false;
+
+export const startCurrentTableSessionCheck = () => {
+  if (tableSessionCheckStarted) return;
+  tableSessionCheckStarted = true;
+
+  const checkSession = async () => {
+    try {
+      const hasCurrentTable = await verifyCurrentTable();
+      if (!hasCurrentTable && localStorage.getItem("mesaAtual") === null) {
+        window.location.replace("login.html");
+      }
+    } catch (error) {
+      console.error("Erro ao verificar sessão da mesa:", error);
+    }
+  };
+
+  window.addEventListener("focus", checkSession);
+  window.setInterval(checkSession, 10000);
 };
 
 export const showTableVerificationError = () => {

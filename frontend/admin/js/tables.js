@@ -1,4 +1,7 @@
-import { abrirMesa, criarMesa, fetchMesas } from "../../shared/js/api.js";
+import { requireAdminAuth } from "../../shared/js/admin-auth.js";
+import { abrirMesa, criarMesa, fecharMesa, fetchMesas } from "../../shared/js/api.js";
+
+requireAdminAuth();
 
 const statusLabels = {
   livre: "Livre",
@@ -142,7 +145,14 @@ const renderTables = () => {
         openButton.textContent = "Abrir mesa";
         actions.append(openButton);
       } else if (status === "ocupada") {
-        actions.textContent = "Em uso";
+        const closeButton = document.createElement("button");
+        closeButton.className = "table-action table-action-primary";
+        closeButton.type = "button";
+        closeButton.dataset.action = "close";
+        closeButton.dataset.id = String(table.id);
+        closeButton.setAttribute("aria-label", `Fechar mesa ${table.numero}`);
+        closeButton.textContent = "Fechar mesa";
+        actions.append(closeButton);
       } else {
         actions.textContent = "—";
       }
@@ -202,7 +212,7 @@ tableBody.addEventListener("click", async (event) => {
     return;
   }
 
-  const button = event.target.closest('button[data-action="open"]');
+  const button = event.target.closest("button[data-action]");
   if (!(button instanceof HTMLButtonElement)) {
     return;
   }
@@ -215,17 +225,20 @@ tableBody.addEventListener("click", async (event) => {
   }
 
   button.disabled = true;
+  const isClosing = button.dataset.action === "close";
   try {
-    const openedTable = await abrirMesa(table.numero);
+    const updatedTable = isClosing
+      ? await fecharMesa(table.numero)
+      : await abrirMesa(table.numero);
     tableList = tableList.map((item) =>
-      String(item.id) === String(openedTable.id) ? openedTable : item,
+      String(item.id) === String(updatedTable.id) ? updatedTable : item,
     );
     renderTables();
   } catch (error) {
-    console.error("Erro ao abrir mesa:", error);
+    console.error(`Erro ao ${isClosing ? "fechar" : "abrir"} mesa:`, error);
     await window.Swal.fire({
       icon: "error",
-      title: "Não foi possível abrir a mesa",
+      title: `Não foi possível ${isClosing ? "fechar" : "abrir"} a mesa`,
       text: "Verifique a ligação ao servidor e tente novamente.",
     });
     button.disabled = false;

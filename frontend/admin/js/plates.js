@@ -1,11 +1,15 @@
+import { requireAdminAuth } from "../../shared/js/admin-auth.js";
 import { getProducts } from "../../shared/js/products.js";
 import {
   atualizarProduto,
   criarProduto,
   deletarProduto,
   fetchPedidos,
+  fetchProdutoPorId,
 } from "../../shared/js/api.js";
 import { showProductDetails } from "../../shared/js/product-details.js";
+
+requireAdminAuth();
 
 const platesGrid = document.querySelector("#platesGrid");
 const plateSearchInput = document.querySelector("#plateSearch");
@@ -229,19 +233,24 @@ const openAddDialog = () => {
   plateNameInput.focus();
 };
 
-const openEditDialog = (product) => {
-  resetPlateForm();
-  editingPlateId = product.id;
-  plateDialogTitle.textContent = "Editar prato";
-  savePlateButton.textContent = "Guardar alterações";
-  plateNameInput.value = product.nome;
-  plateCategoryInput.value = product.categoria;
-  platePriceInput.value = String(product.preco);
-  plateDescriptionInput.value = product.descricao || "";
-  plateImageInput.value = product.imagemUrl || "";
-  plateAvailabilityInput.checked = Boolean(product.disponivel);
-  plateDialog.showModal();
-  plateNameInput.focus();
+const openEditDialog = async (product) => {
+  try {
+    const freshProduct = await fetchProdutoPorId(product.id);
+    resetPlateForm();
+    editingPlateId = freshProduct.id;
+    plateDialogTitle.textContent = "Editar prato";
+    savePlateButton.textContent = "Guardar alterações";
+    plateNameInput.value = freshProduct.nome;
+    plateCategoryInput.value = freshProduct.categoria;
+    platePriceInput.value = String(freshProduct.preco);
+    plateDescriptionInput.value = freshProduct.descricao || "";
+    plateImageInput.value = freshProduct.imagemUrl || "";
+    plateAvailabilityInput.checked = Boolean(freshProduct.disponivel);
+    plateDialog.showModal();
+    plateNameInput.focus();
+  } catch (error) {
+    console.error("Erro ao carregar o prato:", error);
+  }
 };
 
 addPlateButton.addEventListener("click", openAddDialog);

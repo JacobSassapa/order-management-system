@@ -1,6 +1,12 @@
-import { fetchPedidos } from "../../shared/js/api.js";
+import "../../shared/js/cart.js";
+import { mountCustomerFooter } from "../../shared/js/customer-footer.js";
+import {
+  atualizarStatusPedido,
+  fetchPedidoPorId,
+} from "../../shared/js/api.js";
 import {
   showTableVerificationError,
+  startCurrentTableSessionCheck,
   verifyCurrentTable,
 } from "./customer-session.js";
 
@@ -10,6 +16,8 @@ const title = document.querySelector("#status-title");
 const description = document.querySelector("#status-description");
 const orderInput = document.querySelector("#orderSearchInput");
 const consultButton = document.querySelector("#btnConsult");
+const cancelButton = document.querySelector("#btnCancelOrder");
+let currentOrder = null;
 
 const statusStages = {
   ABERTO: 0,
@@ -51,6 +59,7 @@ const formatTotal = (value) =>
   }).format(Number(value))} Kz`;
 
 const renderOrder = (order) => {
+  currentOrder = order;
   const orderStatus = String(order.estado ?? "").toUpperCase();
   const currentStage = statusStages[orderStatus];
   const isCancelled = orderStatus === "CANCELADO";
@@ -103,6 +112,8 @@ const renderOrder = (order) => {
           `${item.produto?.nome ?? "Produto"} × ${item.quantidade ?? 0}`,
       )
       .join(", ") || "—";
+
+  cancelButton.hidden = orderStatus !== "ABERTO";
 };
 
 const parseOrderId = (value) => {
@@ -124,15 +135,14 @@ const loadOrder = async (value) => {
   title.textContent = "A carregar pedido...";
 
   try {
-    const orders = await fetchPedidos();
-    if (!Array.isArray(orders)) {
-      throw new Error("A resposta da API de pedidos é inválida.");
-    }
+    const order = await fetchPedidoPorId(orderId);
+    const currentTable = Number(localStorage.getItem("mesaAtual"));
 
-    const order = orders.find((item) => Number(item.id) === orderId);
-    if (!order) {
+    if (Number(order.mesa?.numero) !== currentTable) {
       title.textContent = "Pedido não encontrado";
       description.textContent = "Confirme o código e tente novamente.";
+      currentOrder = null;
+      cancelButton.hidden = true;
       return;
     }
 
@@ -162,6 +172,7 @@ const initializeTracking = async () => {
   }
 
   document.body.classList.remove("customer-session-pending");
+  startCurrentTableSessionCheck();
   consultButton.addEventListener("click", () => loadOrder(orderInput.value));
   orderInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
@@ -178,4 +189,45 @@ const initializeTracking = async () => {
   }
 };
 
+cancelButton.addEventListener("click", async () => {
+  if (!currentOrder || String(currentOrder.estado).toUpperCase() !== "ABERTO") {
+    return;
+  }
+
+  const result = await window.Swal.fire({
+    icon: "warning",
+    title: "Cancelar pedido?",
+    text: "Esta ação não poderá ser desfeita.",
+    showCancelButton: true,
+    confirmButtonText: "Cancelar pedido",
+    cancelButtonText: "Voltar",
+    confirmButtonColor: "#713412",
+    reverseButtons: true,
+  });
+
+  if (!result.isConfirmed) {
+    return;
+  }
+
+  cancelButton.disabled = true;
+  try {
+    const cancelledOrder = await atualizarStatusPedido(
+      currentOrder.id,
+      "CANCELADO",
+    );
+    renderOrder(cancelledOrder);
+  } catch (error) {
+    console.error("Erro ao cancelar pedido:", error);
+    await window.Swal.fire({
+      icon: "error",
+      title: "Não foi possível cancelar",
+      text: "Tente novamente.",
+      confirmButtonColor: "#713412",
+    });
+  } finally {
+    cancelButton.disabled = false;
+  }
+});
+
+mountCustomerFooter();
 initializeTracking();

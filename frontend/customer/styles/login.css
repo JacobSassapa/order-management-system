@@ -207,6 +207,15 @@ body {
     color: var(--bg-white);
     font: inherit;
 
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus,
+    &:-webkit-autofill:active {
+      -webkit-text-fill-color: var(--bg-white);
+      caret-color: var(--bg-white);
+      box-shadow: 0 0 0 1000px var(--primary-dark) inset;
+    }
+
     &::placeholder {
       color: var(--bg-beige);
     }

@@ -1,8 +1,10 @@
 import { getProducts } from "../../shared/js/products.js";
 import { addToCart } from "../../shared/js/cart.js";
 import { showProductDetails } from "../../shared/js/product-details.js";
+import { mountCustomerFooter } from "../../shared/js/customer-footer.js";
 import {
   showTableVerificationError,
+  startCurrentTableSessionCheck,
   verifyCurrentTable,
 } from "./customer-session.js";
 
@@ -87,6 +89,7 @@ const filterProducts = (category) => {
 };
 
 document.addEventListener("DOMContentLoaded", async () => {
+  mountCustomerFooter();
   try {
     hasCurrentTable = await verifyCurrentTable();
   } catch (error) {
@@ -101,6 +104,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   document.body.classList.remove("customer-session-pending");
+  startCurrentTableSessionCheck();
 
   try {
     products = (await getProducts()).filter((product) => product.disponivel);

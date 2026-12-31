@@ -45,8 +45,29 @@ header {
       }
 
       li:nth-child(2) button {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
         border: none;
         background-color: transparent;
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        display: grid;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        place-items: center;
+        border: 2px solid var(--bg-light);
+        border-radius: 999px;
+        color: #fff;
+        background: var(--accent);
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1;
       }
 
       li:nth-child(3) {

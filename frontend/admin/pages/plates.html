@@ -74,9 +74,8 @@
       <main class="">
         <nav class="container">
           <ul>
-            <li>Painel administrativo</li>
             <li>
-              <button>admin</button>
+              <button type="button" data-admin-account>admin</button>
             </li>
           </ul>
         </nav>
@@ -131,7 +130,7 @@
           class="plate-dialog"
           aria-labelledby="plateDialogTitle"
         >
-          <form id="plateForm">
+          <form id="plateForm" autocomplete="off">
             <h2 id="plateDialogTitle">Adicionar prato</h2>
 
             <label for="plateName">Nome do prato</label>
@@ -141,6 +140,7 @@
               type="text"
               required
               maxlength="100"
+              autocomplete="off"
             />
 
             <label for="plateCategory">Categoria</label>
@@ -159,6 +159,7 @@
               min="1"
               step="1"
               required
+              autocomplete="off"
             />
 
             <label for="plateDescription">Descrição</label>

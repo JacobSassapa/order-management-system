@@ -140,12 +140,28 @@ body {
     &::placeholder {
       color: var(--bg-beige);
     }
+
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus,
+    &:-webkit-autofill:active {
+      -webkit-text-fill-color: var(--bg-white);
+      caret-color: var(--bg-white);
+      box-shadow: 0 0 0 1000px var(--primary-dark) inset;
+    }
   }
 
   .password-visibility {
     flex-basis: 22px;
+    cursor: pointer;
     opacity: 0.9;
   }
+}
+
+.admin-login-message {
+  margin: 10px 0 0;
+  color: #ffd3c7;
+  font-size: 12px;
 }
 
 .admin-login-options {

@@ -1,5 +1,26 @@
+import { requireAdminAuth } from "../../shared/js/admin-auth.js";
 import { getProducts } from "../../shared/js/products.js";
 import { fetchMesas, fetchPedidos } from "../../shared/js/api.js";
+
+const admin = requireAdminAuth();
+
+const welcomeTitle = document.querySelector("#welcomeSection h1");
+if (admin && welcomeTitle) {
+  welcomeTitle.textContent = `Bem-vindo, ${admin.nome || "Administrador"}`;
+
+  if (sessionStorage.getItem("psgAdminWelcomePending") === "true") {
+    sessionStorage.removeItem("psgAdminWelcomePending");
+    window.Swal.fire({
+      icon: "success",
+      title: `Bem-vindo, ${admin.nome || "Administrador"}!`,
+      text: "Login administrativo realizado com sucesso.",
+      confirmButtonText: "Entrar no painel",
+      confirmButtonColor: "#713412",
+      timer: 5000,
+      timerProgressBar: true,
+    });
+  }
+}
 
 const summaryElements = {
   recentOrders: document.querySelector('[data-summary="recentOrders"]'),

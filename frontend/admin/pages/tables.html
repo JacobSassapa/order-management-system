@@ -74,9 +74,8 @@
       <main class="">
         <nav class="container">
           <ul>
-            <li>Painel administrativo</li>
             <li>
-              <button>admin</button>
+              <button type="button" data-admin-account>admin</button>
             </li>
           </ul>
         </nav>
@@ -136,10 +135,6 @@
               </div>
             </header>
 
-            <p class="tables-api-note">
-              O estado é atualizado no servidor. Fechar mesas ficará disponível
-              quando houver um endpoint para essa ação.
-            </p>
 
             <div class="table-scroll">
               <table class="orders-table">
@@ -171,7 +166,7 @@
           id="tableDialog"
           aria-labelledby="tableDialogTitle"
         >
-          <form id="tableForm">
+          <form id="tableForm" autocomplete="off">
             <h2 id="tableDialogTitle">Adicionar mesa</h2>
             <label for="tableNumber">Número da mesa</label>
             <input
@@ -181,6 +176,7 @@
               min="1"
               step="1"
               required
+              autocomplete="off"
             />
             <div class="dialog-actions">
               <button

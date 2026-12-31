@@ -308,6 +308,46 @@ main {
   white-space: pre-line;
 }
 
+.dialog-details {
+  display: grid;
+  gap: 14px;
+}
+
+.dialog-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.dialog-summary dt {
+  grid-row: 1;
+  color: #8a6a51;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.dialog-summary dd {
+  grid-row: 2;
+  margin: 0;
+  color: var(--primary-dark);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dialog-products-title {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid #ead9c6;
+  color: var(--primary);
+  font-size: 13px;
+}
+
+.dialog-products {
+  margin: 0;
+  font-size: 13px;
+}
+
 .dialog-status-field {
   display: grid;
   gap: 7px;
@@ -315,12 +355,26 @@ main {
   font-size: 13px;
 }
 
+.dialog-status-field label {
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
 .dialog-status-field select {
-  padding: 9px;
-  border: 1px solid #e6d2bd;
-  border-radius: 7px;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 36px 9px 12px;
+  border: 1px solid #decbb4;
+  border-radius: 8px;
+  color: var(--primary-dark);
   background: #fff;
+  cursor: pointer;
   font: inherit;
+}
+
+.dialog-status-field select:focus {
+  border-color: var(--primary);
+  outline: 3px solid rgba(113, 52, 18, 0.12);
 }
 
 .dialog-actions {
@@ -428,5 +482,14 @@ main {
   .orders-footer {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .dialog-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .order-dialog {
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
   }
 }
